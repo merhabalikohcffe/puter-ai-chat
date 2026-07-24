@@ -62,7 +62,7 @@ No Node.js, Python, or any programming language is required to *use* the app. Yo
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/puter-ai-chat.git
+git clone https://github.com/YousofEbrahimi/puter-ai-chat.git
 cd puter-ai-chat
 ```
 
@@ -290,7 +290,7 @@ puter-ai-chat/
 1. Push this repo to GitHub
 2. Go to **Settings → Pages**
 3. Set source to **main branch** / **root**
-4. Your app is live at `https://YOUR_USERNAME.github.io/puter-ai-chat/`
+4. Your app is live at `https://YousofEbrahimi.github.io/puter-ai-chat/`
 
 ### Netlify (Free)
 
