@@ -1,13 +1,27 @@
 # PuterChat
 
-A modern AI chat application built with **Puter.js** — no backend, no API keys, no server-side code. Just open the HTML file and start chatting with AI models from OpenAI, Anthropic, Google, and DeepSeek.
+<p align="center">
+  <img src="assets/banner.png" alt="PuterChat Banner" width="100%">
+</p>
 
-**[🚀 Live Demo](https://yousofebrahimi.github.io/puter-ai-chat/)**
+<p align="center">
+  <strong>AI-powered chat & image generation with 135+ models. No backend, no API keys.</strong>
+</p>
 
-![PuterChat](https://img.shields.io/badge/Built%20with-Puter.js-7c3aed?style=flat-square&logo=puter)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
-![HTML](https://img.shields.io/badge/HTML-5-blue?style=flat-square&logo=html5)
-![Live](https://img.shields.io/badge/Live-Demo-22c55e?style=flat-square)
+<p align="center">
+  <a href="https://yousofebrahimi.github.io/puter-ai-chat/">🚀 Live Demo</a> •
+  <a href="#features">Features</a> •
+  <a href="#getting-started">Getting Started</a> •
+  <a href="#models">Models</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Built%20with-Puter.js-7c3aed?style=flat-square&logo=puter" alt="Puter.js">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License">
+  <img src="https://img.shields.io/badge/HTML-5-blue?style=flat-square&logo=html5" alt="HTML5">
+  <img src="https://img.shields.io/badge/Live-Demo-22c55e?style=flat-square" alt="Live Demo">
+  <img src="https://img.shields.io/badge/Version-2.0-purple?style=flat-square" alt="Version">
+</p>
 
 ## Table of Contents
 
