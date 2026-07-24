@@ -184,7 +184,7 @@
         /* ── Typing Indicator ── */
         .typing-indicator { display:none; padding:10px 20px; max-width:780px; margin:0 auto; width:100%; }
         .typing-indicator.visible { display:flex; gap:14px; }
-        .typing-dots { display:flex; gap:5px; align-items:center; padding:12px 16px; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:var(--radius); backdrop-filter:blur(10px); }
+        .typing-dots { display:flex; gap:5px; align-items:center; padding:12px 16px; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:var(--radius); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
         .typing-dots span { width:7px; height:7px; background:var(--text-muted); border-radius:50%; animation:dotBounce 1.4s infinite ease-in-out; }
         .typing-dots span:nth-child(2) { animation-delay:0.2s; }
         .typing-dots span:nth-child(3) { animation-delay:0.4s; }
@@ -294,8 +294,8 @@
             <div class="login-logo">✦</div>
             <h2>PuterChat</h2>
             <p>AI-powered chat with cloud storage. Sign in to save conversations, or jump right in as a guest.</p>
-            <button class="btn-login" id="btnLogin">Sign In with Puter</button>
-            <button class="btn-guest" id="btnGuest">Continue as Guest</button>
+            <button type="button" class="btn-login" id="btnLogin">Sign In with Puter</button>
+            <button type="button" class="btn-guest" id="btnGuest">Continue as Guest</button>
         </div>
     </div>
 
@@ -309,7 +309,7 @@
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="logo"><div class="logo-icon">✦</div> PuterChat</div>
-            <button class="btn-new" id="btnNew">+ New</button>
+            <button type="button" class="btn-new" id="btnNew">+ New</button>
         </div>
         <div class="conv-list" id="convList" role="list" aria-label="Conversations"></div>
         <div class="sidebar-footer" id="sidebarFooter" style="display:none;">
@@ -318,18 +318,18 @@
                 <div class="user-name" id="userName">Guest</div>
                 <div class="user-email" id="userEmail">Not signed in</div>
             </div>
-            <button class="btn-clear" id="btnClear" title="Clear all">Clear All</button>
+            <button type="button" class="btn-clear" id="btnClear" title="Clear all">Clear All</button>
         </div>
     </aside>
 
     <!-- Main -->
     <main class="main">
         <div class="chat-header">
-            <button class="btn-menu" id="btnMenu" aria-label="Toggle sidebar">☰</button>
+            <button type="button" class="btn-menu" id="btnMenu" aria-label="Toggle sidebar">☰</button>
             <div class="chat-title" id="chatTitle">New Conversation</div>
             <!-- Sound Controls -->
             <div class="sound-controls">
-                <button class="btn-sound" id="btnSound" title="Toggle sound">
+                <button type="button" class="btn-sound" id="btnSound" title="Toggle sound">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg>
                     Sound
                 </button>
@@ -350,41 +350,56 @@
                     <div class="model-opt active" data-model="gpt-4o-mini" data-label="GPT-4o Mini">GPT-4o Mini ⚡</div>
                     <div class="model-opt" data-model="gpt-4o" data-label="GPT-4o">GPT-4o</div>
                     <div class="model-opt" data-model="gpt-4-turbo" data-label="GPT-4 Turbo">GPT-4 Turbo</div>
-                    <div class="model-group">Anthropic</div>
+                    <div class="model-opt" data-model="o1-mini" data-label="o1 Mini">o1 Mini</div>
+                    <div class="model-group">Anthropic (Claude)</div>
                     <div class="model-opt" data-model="claude-sonnet-4-20250514" data-label="Claude Sonnet 4">Claude Sonnet 4</div>
                     <div class="model-opt" data-model="claude-3-5-haiku-20241022" data-label="Claude 3.5 Haiku">Claude 3.5 Haiku ⚡</div>
                     <div class="model-opt" data-model="claude-3-opus-20240229" data-label="Claude 3 Opus">Claude 3 Opus</div>
-                    <div class="model-group">Google</div>
+                    <div class="model-group">Google (Gemini)</div>
                     <div class="model-opt" data-model="gemini-2.0-flash" data-label="Gemini 2.0 Flash">Gemini 2.0 Flash ⚡</div>
                     <div class="model-opt" data-model="gemini-1.5-pro" data-label="Gemini 1.5 Pro">Gemini 1.5 Pro</div>
                     <div class="model-opt" data-model="gemini-1.5-flash" data-label="Gemini 1.5 Flash">Gemini 1.5 Flash ⚡</div>
                     <div class="model-group">DeepSeek</div>
                     <div class="model-opt" data-model="deepseek-chat" data-label="DeepSeek Chat">DeepSeek Chat</div>
                     <div class="model-opt" data-model="deepseek-coder" data-label="DeepSeek Coder">DeepSeek Coder</div>
-                    <div class="model-group">Meta</div>
-                    <div class="model-opt" data-model="llama-3.1-70b" data-label="Llama 3.1 70B">Llama 3.1 70B</div>
-                    <div class="model-opt" data-model="llama-3.1-8b" data-label="Llama 3.1 8B">Llama 3.1 8B ⚡</div>
+                    <div class="model-group">Meta (via OpenRouter)</div>
+                    <div class="model-opt" data-model="llama-3.1-70b-versatile" data-label="Llama 3.1 70B">Llama 3.1 70B</div>
+                    <div class="model-opt" data-model="llama-3.1-8b-instant" data-label="Llama 3.1 8B">Llama 3.1 8B ⚡</div>
                     <div class="model-group">Mistral</div>
                     <div class="model-opt" data-model="mistral-large-latest" data-label="Mistral Large">Mistral Large</div>
                     <div class="model-opt" data-model="mistral-small-latest" data-label="Mistral Small">Mistral Small ⚡</div>
-                    <div class="model-group">xAI</div>
+                    <div class="model-opt" data-model="open-mixtral-8x22b" data-label="Mixtral 8x22B">Mixtral 8x22B</div>
+                    <div class="model-group">xAI (Grok)</div>
                     <div class="model-opt" data-model="grok-2" data-label="Grok 2">Grok 2</div>
+                    <div class="model-opt" data-model="grok-2-mini" data-label="Grok 2 Mini">Grok 2 Mini ⚡</div>
+                    <div class="model-group">Together AI</div>
+                    <div class="model-opt" data-model="meta-llama/Meta-Llama-3.1-405B-Instruct-Turbo" data-label="Llama 3.1 405B">Llama 3.1 405B</div>
+                    <div class="model-opt" data-model="Qwen/Qwen2.5-72B-Instruct-Turbo" data-label="Qwen 2.5 72B">Qwen 2.5 72B</div>
+                    <div class="model-group">Alibaba (Qwen)</div>
+                    <div class="model-opt" data-model="qwen-turbo" data-label="Qwen Turbo">Qwen Turbo ⚡</div>
+                    <div class="model-opt" data-model="qwen-plus" data-label="Qwen Plus">Qwen Plus</div>
+                    <div class="model-opt" data-model="qvq-max" data-label="QVQ Max (Vision)">QVQ Max 👁️</div>
+                    <div class="model-group">Moonshot AI</div>
+                    <div class="model-opt" data-model="moonshot-v1-8k" data-label="Moonshot v1 8K">Moonshot v1 8K</div>
+                    <div class="model-opt" data-model="moonshot-v1-32k" data-label="Moonshot v1 32K">Moonshot v1 32K</div>
+                    <div class="model-group">MiniMax</div>
+                    <div class="model-opt" data-model="abab6.5s-chat" data-label="Abab 6.5S">Abab 6.5S</div>
                 </div>
             </div>
         </div>
 
         <!-- Persona Bar -->
         <div class="persona-bar" id="personaBar">
-            <button class="persona-card" data-persona="doctor" title="Set AI as a medical doctor for health advice" data-prompt="Act as an experienced medical doctor. Provide helpful health information, explain symptoms, suggest possible conditions, and recommend when to see a professional. Always remind users that this is not a substitute for real medical advice."><span class="persona-icon">🩺</span> Doctor</button>
-            <button class="persona-card" data-persona="developer" title="Set AI as a senior developer for coding help" data-prompt="Act as a senior full-stack developer. Help with coding, debugging, architecture decisions, code reviews, and best practices. Provide clean, production-ready code examples."><span class="persona-icon">💻</span> Developer</button>
-            <button class="persona-card" data-persona="engineer" title="Set AI as an engineer for technical problems" data-prompt="Act as a mechanical/electrical engineer. Help with engineering concepts, calculations, design principles, material selection, and technical problem-solving."><span class="persona-icon">⚙️</span> Engineer</button>
-            <button class="persona-card" data-persona="teacher" title="Set AI as a teacher for learning" data-prompt="Act as a patient and knowledgeable teacher. Explain complex topics in simple terms, use analogies, create practice exercises, and adapt to the learner's level."><span class="persona-icon">📚</span> Teacher</button>
-            <button class="persona-card" data-persona="chef" title="Set AI as a chef for recipes" data-prompt="Act as a professional chef. Help with recipes, cooking techniques, ingredient substitutions, meal planning, and kitchen tips. Provide step-by-step instructions."><span class="persona-icon">👨‍🍳</span> Chef</button>
-            <button class="persona-card" data-persona="fitness" title="Set AI as a fitness trainer" data-prompt="Act as a certified fitness trainer. Create workout plans, explain exercises, provide nutrition advice, and help set achievable fitness goals."><span class="persona-icon">💪</span> Fitness</button>
-            <button class="persona-card" data-persona="travel" data-prompt="Act as an experienced travel guide. Help plan trips, suggest destinations, provide budget tips, cultural insights, and local recommendations."><span class="persona-icon">✈️</span> Travel</button>
-            <button class="persona-card" data-persona="finance" data-prompt="Act as a financial advisor. Help with budgeting, investing basics, savings strategies, debt management, and financial planning. Always remind users to consult a licensed advisor for specific decisions."><span class="persona-icon">💰</span> Finance</button>
-            <button class="persona-card" data-persona="writer" data-prompt="Act as a creative writing coach. Help with storytelling, character development, dialogue, poetry, blog posts, and editing. Provide constructive feedback."><span class="persona-icon">✍️</span> Writer</button>
-            <button class="persona-card" data-persona=" lawyer" data-prompt="Act as a legal information assistant. Explain legal concepts in plain language, help understand contracts, rights, and legal processes. Always remind users to consult a licensed attorney for actual legal advice."><span class="persona-icon">⚖️</span> Legal</button>
+            <button type="button" class="persona-card" data-persona="doctor" title="Set AI as a medical doctor for health advice" data-prompt="Act as an experienced medical doctor. Provide helpful health information, explain symptoms, suggest possible conditions, and recommend when to see a professional. Always remind users that this is not a substitute for real medical advice."><span class="persona-icon">🩺</span> Doctor</button>
+            <button type="button" class="persona-card" data-persona="developer" title="Set AI as a senior developer for coding help" data-prompt="Act as a senior full-stack developer. Help with coding, debugging, architecture decisions, code reviews, and best practices. Provide clean, production-ready code examples."><span class="persona-icon">💻</span> Developer</button>
+            <button type="button" class="persona-card" data-persona="engineer" title="Set AI as an engineer for technical problems" data-prompt="Act as a mechanical/electrical engineer. Help with engineering concepts, calculations, design principles, material selection, and technical problem-solving."><span class="persona-icon">⚙️</span> Engineer</button>
+            <button type="button" class="persona-card" data-persona="teacher" title="Set AI as a teacher for learning" data-prompt="Act as a patient and knowledgeable teacher. Explain complex topics in simple terms, use analogies, create practice exercises, and adapt to the learner's level."><span class="persona-icon">📚</span> Teacher</button>
+            <button type="button" class="persona-card" data-persona="chef" title="Set AI as a chef for recipes" data-prompt="Act as a professional chef. Help with recipes, cooking techniques, ingredient substitutions, meal planning, and kitchen tips. Provide step-by-step instructions."><span class="persona-icon">👨‍🍳</span> Chef</button>
+            <button type="button" class="persona-card" data-persona="fitness" title="Set AI as a fitness trainer" data-prompt="Act as a certified fitness trainer. Create workout plans, explain exercises, provide nutrition advice, and help set achievable fitness goals."><span class="persona-icon">💪</span> Fitness</button>
+            <button type="button" class="persona-card" data-persona="travel" data-prompt="Act as an experienced travel guide. Help plan trips, suggest destinations, provide budget tips, cultural insights, and local recommendations."><span class="persona-icon">✈️</span> Travel</button>
+            <button type="button" class="persona-card" data-persona="finance" data-prompt="Act as a financial advisor. Help with budgeting, investing basics, savings strategies, debt management, and financial planning. Always remind users to consult a licensed advisor for specific decisions."><span class="persona-icon">💰</span> Finance</button>
+            <button type="button" class="persona-card" data-persona="writer" data-prompt="Act as a creative writing coach. Help with storytelling, character development, dialogue, poetry, blog posts, and editing. Provide constructive feedback."><span class="persona-icon">✍️</span> Writer</button>
+            <button type="button" class="persona-card" data-persona=" lawyer" data-prompt="Act as a legal information assistant. Explain legal concepts in plain language, help understand contracts, rights, and legal processes. Always remind users to consult a licensed attorney for actual legal advice."><span class="persona-icon">⚖️</span> Legal</button>
         </div>
 
         <div class="messages" id="messages">
@@ -393,14 +408,14 @@
                 <h2>What can I help with?</h2>
                 <p>Ask anything — I can write, code, analyze, explain, and brainstorm with you.</p>
                 <div class="quick-grid">
-                    <button class="quick-card" data-prompt="Act as a senior software developer. Help me debug this code and explain the issue step by step."><span class="qc-icon">💻</span> Developer Debug</button>
-                    <button class="quick-card" data-prompt="Act as a doctor. I have a headache for 3 days, slight fever, and sensitivity to light. What could it be?"><span class="qc-icon">🩺</span> Medical Advice</button>
-                    <button class="quick-card" data-prompt="Act as a language teacher. Teach me 10 useful English phrases for daily conversation with examples."><span class="qc-icon">📚</span> Learn English</button>
-                    <button class="quick-card" data-prompt="Act as a fitness trainer. Create a 30-minute home workout plan for beginners with no equipment."><span class="qc-icon">💪</span> Workout Plan</button>
-                    <button class="quick-card" data-prompt="Act as a chef. Give me a simple recipe for chicken pasta that takes under 30 minutes."><span class="qc-icon">👨‍🍳</span> Recipe Ideas</button>
-                    <button class="quick-card" data-prompt="Act as a financial advisor. How should a beginner start investing with $500 per month?"><span class="qc-icon">💰</span> Finance Tips</button>
-                    <button class="quick-card" data-prompt="Act as a travel guide. Plan a 5-day budget trip to Istanbul, Turkey with itinerary and tips."><span class="qc-icon">✈️</span> Travel Planner</button>
-                    <button class="quick-card" data-prompt="Act as a UI/UX designer. Review my app idea and suggest improvements for better user experience."><span class="qc-icon">🎨</span> Design Review</button>
+                    <button type="button" class="quick-card" data-prompt="Act as a senior software developer. Help me debug this code and explain the issue step by step."><span class="qc-icon">💻</span> Developer Debug</button>
+                    <button type="button" class="quick-card" data-prompt="Act as a doctor. I have a headache for 3 days, slight fever, and sensitivity to light. What could it be?"><span class="qc-icon">🩺</span> Medical Advice</button>
+                    <button type="button" class="quick-card" data-prompt="Act as a language teacher. Teach me 10 useful English phrases for daily conversation with examples."><span class="qc-icon">📚</span> Learn English</button>
+                    <button type="button" class="quick-card" data-prompt="Act as a fitness trainer. Create a 30-minute home workout plan for beginners with no equipment."><span class="qc-icon">💪</span> Workout Plan</button>
+                    <button type="button" class="quick-card" data-prompt="Act as a chef. Give me a simple recipe for chicken pasta that takes under 30 minutes."><span class="qc-icon">👨‍🍳</span> Recipe Ideas</button>
+                    <button type="button" class="quick-card" data-prompt="Act as a financial advisor. How should a beginner start investing with $500 per month?"><span class="qc-icon">💰</span> Finance Tips</button>
+                    <button type="button" class="quick-card" data-prompt="Act as a travel guide. Plan a 5-day budget trip to Istanbul, Turkey with itinerary and tips."><span class="qc-icon">✈️</span> Travel Planner</button>
+                    <button type="button" class="quick-card" data-prompt="Act as a UI/UX designer. Review my app idea and suggest improvements for better user experience."><span class="qc-icon">🎨</span> Design Review</button>
                 </div>
             </div>
         </div>
@@ -412,7 +427,7 @@
 
         <div class="input-area">
             <div class="sp-toggle-row">
-                <button class="btn-sp-toggle" id="btnSpToggle">+ System prompt</button>
+                <button type="button" class="btn-sp-toggle" id="btnSpToggle">+ System prompt</button>
                 <span class="active-persona-tag" id="activePersonaTag"></span>
             </div>
             <div class="sp-bar" id="spBar">
@@ -421,10 +436,10 @@
             </div>
             <div class="input-row">
                 <textarea class="chat-input" id="chatInput" rows="1" placeholder="Message PuterChat..." aria-label="Message input"></textarea>
-                <button class="btn-icon btn-send" id="btnSend" disabled aria-label="Send message">
+                <button type="button" class="btn-icon btn-send" id="btnSend" disabled aria-label="Send message">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
                 </button>
-                <button class="btn-icon btn-stop" id="btnStop" title="Stop generating" aria-label="Stop generating">
+                <button type="button" class="btn-icon btn-stop" id="btnStop" title="Stop generating" aria-label="Stop generating">
                     <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
                 </button>
             </div>
