@@ -344,46 +344,59 @@
             </div>
             <!-- Model Selector -->
             <div class="model-select" id="modelSelect" role="button" tabindex="0" aria-label="Select AI model" aria-haspopup="true">
-                <span id="modelLabel">GPT-4o Mini</span>
+                <span id="modelLabel">GPT-5.4 Nano</span>
                 <div class="model-dropdown" id="modelDropdown">
                     <div class="model-group">OpenAI</div>
-                    <div class="model-opt active" data-model="gpt-4o-mini" data-label="GPT-4o Mini">GPT-4o Mini ⚡</div>
-                    <div class="model-opt" data-model="gpt-4o" data-label="GPT-4o">GPT-4o</div>
-                    <div class="model-opt" data-model="gpt-4-turbo" data-label="GPT-4 Turbo">GPT-4 Turbo</div>
-                    <div class="model-opt" data-model="o1-mini" data-label="o1 Mini">o1 Mini</div>
+                    <div class="model-opt active" data-model="openai/gpt-5.4-nano" data-label="GPT-5.4 Nano">GPT-5.4 Nano ⚡</div>
+                    <div class="model-opt" data-model="openai/gpt-5.5" data-label="GPT-5.5">GPT-5.5</div>
+                    <div class="model-opt" data-model="openai/gpt-5.5-pro" data-label="GPT-5.5 Pro">GPT-5.5 Pro</div>
+                    <div class="model-opt" data-model="openai/gpt-5.6-sol" data-label="GPT-5.6 Sol">GPT-5.6 Sol</div>
+                    <div class="model-opt" data-model="openai/gpt-5.6-sol-pro" data-label="GPT-5.6 Sol Pro">GPT-5.6 Sol Pro</div>
+                    <div class="model-opt" data-model="openai/gpt-5.6-terra" data-label="GPT-5.6 Terra">GPT-5.6 Terra</div>
+                    <div class="model-opt" data-model="openai/gpt-5.6-luna" data-label="GPT-5.6 Luna">GPT-5.6 Luna</div>
                     <div class="model-group">Anthropic (Claude)</div>
-                    <div class="model-opt" data-model="claude-sonnet-4-20250514" data-label="Claude Sonnet 4">Claude Sonnet 4</div>
-                    <div class="model-opt" data-model="claude-3-5-haiku-20241022" data-label="Claude 3.5 Haiku">Claude 3.5 Haiku ⚡</div>
-                    <div class="model-opt" data-model="claude-3-opus-20240229" data-label="Claude 3 Opus">Claude 3 Opus</div>
+                    <div class="model-opt" data-model="anthropic/claude-sonnet-5" data-label="Claude Sonnet 5">Claude Sonnet 5</div>
+                    <div class="model-opt" data-model="anthropic/claude-fable-5" data-label="Claude Fable 5">Claude Fable 5</div>
+                    <div class="model-opt" data-model="anthropic/claude-opus-4-8" data-label="Claude Opus 4.8">Claude Opus 4.8</div>
+                    <div class="model-opt" data-model="anthropic/claude-opus-4.8-fast" data-label="Claude Opus 4.8 Fast">Claude Opus 4.8 Fast ⚡</div>
+                    <div class="model-opt" data-model="anthropic/claude-opus-4-7" data-label="Claude Opus 4.7">Claude Opus 4.7</div>
                     <div class="model-group">Google (Gemini)</div>
-                    <div class="model-opt" data-model="gemini-2.0-flash" data-label="Gemini 2.0 Flash">Gemini 2.0 Flash ⚡</div>
-                    <div class="model-opt" data-model="gemini-1.5-pro" data-label="Gemini 1.5 Pro">Gemini 1.5 Pro</div>
-                    <div class="model-opt" data-model="gemini-1.5-flash" data-label="Gemini 1.5 Flash">Gemini 1.5 Flash ⚡</div>
+                    <div class="model-opt" data-model="google/gemini-3.6-flash" data-label="Gemini 3.6 Flash">Gemini 3.6 Flash ⚡</div>
+                    <div class="model-opt" data-model="google/gemini-3.5-flash" data-label="Gemini 3.5 Flash">Gemini 3.5 Flash ⚡</div>
+                    <div class="model-opt" data-model="google/gemini-3.5-flash-lite" data-label="Gemini 3.5 Flash-Lite">Gemini 3.5 Flash-Lite ⚡</div>
+                    <div class="model-opt" data-model="google/gemma-4-31b-it" data-label="Gemma 4 31B">Gemma 4 31B</div>
                     <div class="model-group">DeepSeek</div>
-                    <div class="model-opt" data-model="deepseek-chat" data-label="DeepSeek Chat">DeepSeek Chat</div>
-                    <div class="model-opt" data-model="deepseek-coder" data-label="DeepSeek Coder">DeepSeek Coder</div>
-                    <div class="model-group">Meta (via OpenRouter)</div>
-                    <div class="model-opt" data-model="llama-3.1-70b-versatile" data-label="Llama 3.1 70B">Llama 3.1 70B</div>
-                    <div class="model-opt" data-model="llama-3.1-8b-instant" data-label="Llama 3.1 8B">Llama 3.1 8B ⚡</div>
-                    <div class="model-group">Mistral</div>
-                    <div class="model-opt" data-model="mistral-large-latest" data-label="Mistral Large">Mistral Large</div>
-                    <div class="model-opt" data-model="mistral-small-latest" data-label="Mistral Small">Mistral Small ⚡</div>
-                    <div class="model-opt" data-model="open-mixtral-8x22b" data-label="Mixtral 8x22B">Mixtral 8x22B</div>
+                    <div class="model-opt" data-model="deepseek/deepseek-v4-flash" data-label="DeepSeek V4 Flash">DeepSeek V4 Flash ⚡</div>
+                    <div class="model-opt" data-model="deepseek/deepseek-v4-pro" data-label="DeepSeek V4 Pro">DeepSeek V4 Pro</div>
                     <div class="model-group">xAI (Grok)</div>
-                    <div class="model-opt" data-model="grok-2" data-label="Grok 2">Grok 2</div>
-                    <div class="model-opt" data-model="grok-2-mini" data-label="Grok 2 Mini">Grok 2 Mini ⚡</div>
-                    <div class="model-group">Together AI</div>
-                    <div class="model-opt" data-model="meta-llama/Meta-Llama-3.1-405B-Instruct-Turbo" data-label="Llama 3.1 405B">Llama 3.1 405B</div>
-                    <div class="model-opt" data-model="Qwen/Qwen2.5-72B-Instruct-Turbo" data-label="Qwen 2.5 72B">Qwen 2.5 72B</div>
-                    <div class="model-group">Alibaba (Qwen)</div>
-                    <div class="model-opt" data-model="qwen-turbo" data-label="Qwen Turbo">Qwen Turbo ⚡</div>
-                    <div class="model-opt" data-model="qwen-plus" data-label="Qwen Plus">Qwen Plus</div>
-                    <div class="model-opt" data-model="qvq-max" data-label="QVQ Max (Vision)">QVQ Max 👁️</div>
-                    <div class="model-group">Moonshot AI</div>
-                    <div class="model-opt" data-model="moonshot-v1-8k" data-label="Moonshot v1 8K">Moonshot v1 8K</div>
-                    <div class="model-opt" data-model="moonshot-v1-32k" data-label="Moonshot v1 32K">Moonshot v1 32K</div>
+                    <div class="model-opt" data-model="x-ai/grok-4.5" data-label="Grok 4.5">Grok 4.5</div>
+                    <div class="model-opt" data-model="x-ai/grok-4.20" data-label="Grok 4.20">Grok 4.20</div>
+                    <div class="model-opt" data-model="x-ai/grok-4.20-multi-agent" data-label="Grok 4.20 Multi-Agent">Grok 4.20 Multi-Agent</div>
+                    <div class="model-opt" data-model="x-ai/grok-4.3" data-label="Grok 4.3">Grok 4.3</div>
+                    <div class="model-group">Qwen (Alibaba)</div>
+                    <div class="model-opt" data-model="qwen/qwen3.7-plus" data-label="Qwen3.7 Plus">Qwen3.7 Plus</div>
+                    <div class="model-opt" data-model="qwen/qwen3.7-max" data-label="Qwen3.7 Max">Qwen3.7 Max</div>
+                    <div class="model-opt" data-model="qwen/qwen3.6-flash" data-label="Qwen3.6 Flash">Qwen3.6 Flash ⚡</div>
+                    <div class="model-opt" data-model="qwen/qwen3.6-plus" data-label="Qwen3.6 Plus">Qwen3.6 Plus</div>
+                    <div class="model-group">Mistral AI</div>
+                    <div class="model-opt" data-model="mistralai/mistral-medium-3-5" data-label="Mistral Medium 3.5">Mistral Medium 3.5</div>
                     <div class="model-group">MiniMax</div>
-                    <div class="model-opt" data-model="abab6.5s-chat" data-label="Abab 6.5S">Abab 6.5S</div>
+                    <div class="model-opt" data-model="minimax/minimax-m3" data-label="MiniMax M3">MiniMax M3</div>
+                    <div class="model-opt" data-model="minimax/minimax-m2.7" data-label="MiniMax M2.7">MiniMax M2.7</div>
+                    <div class="model-group">Moonshot AI</div>
+                    <div class="model-opt" data-model="moonshotai/kimi-k3" data-label="Kimi K3">Kimi K3</div>
+                    <div class="model-opt" data-model="moonshotai/kimi-k2.6" data-label="Kimi K2.6">Kimi K2.6</div>
+                    <div class="model-opt" data-model="moonshotai/kimi-k2.7-code" data-label="Kimi K2.7 Code">Kimi K2.7 Code</div>
+                    <div class="model-group">NVIDIA</div>
+                    <div class="model-opt" data-model="nvidia/nemotron-3-ultra-550b-a55b" data-label="Nemotron 3 Ultra 550B">Nemotron 3 Ultra 550B</div>
+                    <div class="model-group">Z.AI</div>
+                    <div class="model-opt" data-model="z-ai/glm-5.2" data-label="GLM 5.2">GLM 5.2</div>
+                    <div class="model-opt" data-model="z-ai/glm-5.1" data-label="GLM 5.1">GLM 5.1</div>
+                    <div class="model-group">Other</div>
+                    <div class="model-opt" data-model="meta/muse-spark-1.1" data-label="Muse Spark 1.1">Muse Spark 1.1</div>
+                    <div class="model-opt" data-model="cohere/north-mini-code:free" data-label="North Mini Code (Free)">North Mini Code 🆓</div>
+                    <div class="model-opt" data-model="ibm-granite/granite-4.1-8b" data-label="Granite 4.1 8B">Granite 4.1 8B</div>
+                    <div class="model-opt" data-model="xiaomi/mimo-v2.5" data-label="MiMo-V2.5">MiMo-V2.5</div>
                 </div>
             </div>
         </div>
@@ -453,7 +466,7 @@
     'use strict';
 
     // ── State ──
-    let currentUser = null, isGuest = false, currentModel = 'gpt-4o-mini';
+    let currentUser = null, isGuest = false, currentModel = 'openai/gpt-5.4-nano';
     let conversations = [], activeConvId = null, isStreaming = false, abortController = null;
     let activePersona = null, soundEnabled = false, volume = 0.5, soundType = 'chime';
     let starsCount = 0, starsInterval = null;
