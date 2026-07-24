@@ -47,15 +47,15 @@
 
         /* ── BG ── */
         .bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-        .bg::before{content:'';position:absolute;width:600px;height:600px;top:-100px;left:-100px;background:radial-gradient(circle,rgba(124,58,237,.3) 0%,transparent 70%);animation:f1 45s ease-in-out infinite}
-        .bg::after{content:'';position:absolute;width:500px;height:500px;bottom:-100px;right:-100px;background:radial-gradient(circle,rgba(6,182,212,.25) 0%,transparent 70%);animation:f2 55s ease-in-out infinite}
-        @keyframes f1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,40px) scale(1.05)}66%{transform:translate(-30px,70px) scale(.98)}}
-        @keyframes f2{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-40px,-50px) scale(1.03)}66%{transform:translate(30px,-25px) scale(1.05)}}
-        .orb{position:absolute;border-radius:50%;filter:blur(80px);animation:of 40s ease-in-out infinite}
+        .bg::before{content:'';position:absolute;width:600px;height:600px;top:-100px;left:-100px;background:radial-gradient(circle,rgba(124,58,237,.3) 0%,transparent 70%);animation:f1 80s ease-in-out infinite}
+        .bg::after{content:'';position:absolute;width:500px;height:500px;bottom:-100px;right:-100px;background:radial-gradient(circle,rgba(6,182,212,.25) 0%,transparent 70%);animation:f2 100s ease-in-out infinite}
+        @keyframes f1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,20px) scale(1.02)}66%{transform:translate(-15px,35px) scale(.99)}}
+        @keyframes f2{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-20px,-25px) scale(1.01)}66%{transform:translate(15px,-12px) scale(1.02)}}
+        .orb{position:absolute;border-radius:50%;filter:blur(80px);animation:of 90s ease-in-out infinite}
         .orb:nth-child(1){width:400px;height:400px;background:rgba(124,58,237,.15);top:20%;left:30%}
-        .orb:nth-child(2){width:350px;height:350px;background:rgba(6,182,212,.12);top:50%;right:20%;animation-delay:-13s}
-        .orb:nth-child(3){width:300px;height:300px;background:rgba(168,85,247,.1);bottom:10%;left:40%;animation-delay:-26s}
-        @keyframes of{0%,100%{transform:translate(0,0)}25%{transform:translate(20px,-25px)}50%{transform:translate(-15px,20px)}75%{transform:translate(25px,15px)}}
+        .orb:nth-child(2){width:350px;height:350px;background:rgba(6,182,212,.12);top:50%;right:20%;animation-delay:-30s}
+        .orb:nth-child(3){width:300px;height:300px;background:rgba(168,85,247,.1);bottom:10%;left:40%;animation-delay:-60s}
+        @keyframes of{0%,100%{transform:translate(0,0)}25%{transform:translate(10px,-12px)}50%{transform:translate(-8px,10px)}75%{transform:translate(12px,8px)}}
 
         /* ── Sidebar ── */
         .sb{width:var(--sb-w);background:rgba(12,12,30,.7);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-right:1px solid var(--glass-b);display:flex;flex-direction:column;flex-shrink:0;position:relative;z-index:10;transition:transform .3s cubic-bezier(.4,0,.2,1)}
