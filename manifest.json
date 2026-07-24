@@ -1,0 +1,14 @@
+{
+    "name": "PuterChat — AI Chat & Image Generator",
+    "short_name": "PuterChat",
+    "description": "AI-powered chat and image generation with 135+ models",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#0a0a1a",
+    "theme_color": "#0a0a1a",
+    "orientation": "any",
+    "icons": [
+        { "src": "assets/logo.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "assets/logo.png", "sizes": "512x512", "type": "image/png" }
+    ]
+}
