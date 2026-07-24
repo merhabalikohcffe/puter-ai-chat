@@ -216,6 +216,31 @@
         .sp-input { width:100%; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:var(--radius-sm); padding:9px 14px; font-size:12px; color:var(--text-primary); font-family:inherit; outline:none; resize:none; line-height:1.5; backdrop-filter:blur(10px); transition:border-color 0.2s; }
         .sp-input::placeholder { color:var(--text-muted); }
         .sp-input:focus { border-color:var(--glass-border-focus); }
+
+        /* ── Mode Toggle ── */
+        .mode-toggle { display:flex; gap:4px; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:20px; padding:3px; margin-left:12px; }
+        .mode-btn { padding:5px 14px; border-radius:16px; border:none; background:none; color:var(--text-muted); font-size:12px; font-weight:500; cursor:pointer; transition:all 0.2s; font-family:inherit; display:flex; align-items:center; gap:5px; }
+        .mode-btn.active { background:var(--accent-gradient); color:#fff; font-weight:600; }
+        .mode-btn:hover:not(.active) { color:var(--text-primary); }
+
+        /* ── Image Generation Panel ── */
+        .image-panel { display:none; flex:1; flex-direction:column; padding:20px; overflow-y:auto; }
+        .image-panel.visible { display:flex; }
+        .image-welcome { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+        .image-welcome h2 { font-size:24px; font-weight:700; margin-bottom:10px; }
+        .image-welcome p { color:var(--text-secondary); font-size:14px; max-width:400px; margin-bottom:24px; line-height:1.6; }
+        .image-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; max-width:500px; width:100%; }
+        .image-example { background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:var(--radius); padding:14px 16px; font-size:13px; color:var(--text-secondary); cursor:pointer; transition:all 0.25s; text-align:left; font-family:inherit; }
+        .image-example:hover { border-color:rgba(124,58,237,0.5); color:var(--text-primary); background:rgba(124,58,237,0.1); transform:translateY(-2px); }
+        .image-results { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:16px; padding:20px; max-width:1000px; margin:0 auto; width:100%; }
+        .image-result { background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:var(--radius); overflow:hidden; animation:msgIn 0.3s ease; }
+        .image-result img { width:100%; height:auto; display:block; }
+        .image-result-prompt { padding:12px 16px; font-size:13px; color:var(--text-secondary); border-top:1px solid var(--glass-border); }
+        .image-result-prompt strong { color:var(--text-primary); }
+        .image-loading { display:flex; align-items:center; justify-content:center; padding:40px; color:var(--text-muted); font-size:14px; gap:10px; }
+        .image-loading .spinner { width:20px; height:20px; border:2px solid var(--glass-border); border-top-color:var(--accent-start); border-radius:50%; animation:spin 0.8s linear infinite; }
+        @keyframes spin { to { transform:rotate(360deg); } }
+
         .input-row { max-width:780px; margin:0 auto; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:var(--radius-lg); display:flex; align-items:flex-end; padding:6px; transition:border-color 0.25s, box-shadow 0.25s; backdrop-filter:blur(10px); }
         .input-row:focus-within { border-color:rgba(124,58,237,0.5); box-shadow:0 0 20px rgba(124,58,237,0.15); }
         .chat-input { flex:1; background:none; border:none; outline:none; color:var(--text-primary); font-size:14.5px; font-family:inherit; padding:10px 14px; resize:none; max-height:150px; line-height:1.5; }
@@ -327,6 +352,11 @@
         <div class="chat-header">
             <button type="button" class="btn-menu" id="btnMenu" aria-label="Toggle sidebar">☰</button>
             <div class="chat-title" id="chatTitle">New Conversation</div>
+            <!-- Mode Toggle -->
+            <div class="mode-toggle" id="modeToggle">
+                <button type="button" class="mode-btn active" data-mode="chat">💬 Chat</button>
+                <button type="button" class="mode-btn" data-mode="image">🖼️ Image</button>
+            </div>
             <!-- Sound Controls -->
             <div class="sound-controls">
                 <button type="button" class="btn-sound" id="btnSound" title="Toggle sound">
@@ -566,6 +596,24 @@
         <div class="typing-indicator" id="typingIndicator" aria-live="polite" aria-label="AI is typing">
             <div class="msg-avatar" style="background:var(--glass-bg);border:1px solid var(--glass-border);">✦</div>
             <div class="typing-dots"><span></span><span></span><span></span></div>
+        </div>
+
+        <!-- Image Generation Panel -->
+        <div class="image-panel" id="imagePanel">
+            <div class="image-welcome" id="imageWelcome">
+                <div class="welcome-icon">🖼️</div>
+                <h2>Create Images with AI</h2>
+                <p>Describe what you want to see and AI will generate it for you.</p>
+                <div class="image-grid">
+                    <button type="button" class="image-example" data-prompt="A cute cat wearing a top hat, digital art">Cute Cat 🐱</button>
+                    <button type="button" class="image-example" data-prompt="A futuristic city skyline at sunset, cyberpunk style">Cyberpunk City</button>
+                    <button type="button" class="image-example" data-prompt="A beautiful landscape with mountains and a lake, photorealistic">Mountain Lake</button>
+                    <button type="button" class="image-example" data-prompt="A robot painting on a canvas, studio lighting">Robot Artist</button>
+                    <button type="button" class="image-example" data-prompt="A cozy coffee shop interior, warm lighting, watercolor style">Cozy Cafe</button>
+                    <button type="button" class="image-example" data-prompt="An astronaut floating in space with Earth in background, realistic">Space Explorer</button>
+                </div>
+            </div>
+            <div class="image-results" id="imageResults"></div>
         </div>
 
         <div class="input-area">
@@ -891,8 +939,8 @@
 
     // ── Events ──
     chatInput.addEventListener('input', resizeInput);
-    chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (chatInput.value.trim() && !isStreaming) sendMessage(chatInput.value); } });
-    btnSend.addEventListener('click', () => { if (chatInput.value.trim() && !isStreaming) sendMessage(chatInput.value); });
+    chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (chatInput.value.trim() && !isStreaming) { if (currentMode === 'image') generateImage(chatInput.value); else sendMessage(chatInput.value); } } });
+    btnSend.addEventListener('click', () => { if (chatInput.value.trim() && !isStreaming) { if (currentMode === 'image') generateImage(chatInput.value); else sendMessage(chatInput.value); } });
     btnStop.addEventListener('click', () => { if (abortController) abortController.abort(); });
     btnNew.addEventListener('click', () => { createConversation(); chatInput.focus(); });
     btnMenu.addEventListener('click', () => { sidebar.classList.toggle('open'); overlay.classList.toggle('visible'); });
@@ -910,6 +958,74 @@
 
     // Escape key
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { modelDropdown.classList.remove('open'); closeSidebar(); } });
+
+    // ── Mode Toggle (Chat / Image) ──
+    let currentMode = 'chat';
+    const imagePanel = el('imagePanel');
+    const imageResults = el('imageResults');
+    const imageWelcome = el('imageWelcome');
+    const personaBarEl = el('personaBar');
+    const messagesSection = messagesEl.parentElement;
+    const inputArea = document.querySelector('.input-area');
+
+    function switchMode(mode) {
+        currentMode = mode;
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+        if (mode === 'chat') {
+            imagePanel.classList.remove('visible');
+            messagesEl.style.display = '';
+            personaBarEl.style.display = '';
+            typingIndicator.style.display = '';
+            inputArea.style.display = '';
+        } else {
+            messagesEl.style.display = 'none';
+            personaBarEl.style.display = 'none';
+            typingIndicator.style.display = 'none';
+            imagePanel.classList.add('visible');
+            chatInput.placeholder = 'Describe the image you want to create...';
+        }
+    }
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+    });
+
+    // ── Image Generation ──
+    let imageGenerating = false;
+    async function generateImage(prompt) {
+        if (!prompt.trim() || imageGenerating) return;
+        imageGenerating = true;
+        imageWelcome.style.display = 'none';
+        chatInput.value = '';
+        resizeInput();
+
+        const card = document.createElement('div');
+        card.className = 'image-result';
+        card.innerHTML = `<div class="image-loading"><div class="spinner"></div> Generating image...</div>`;
+        imageResults.prepend(card);
+
+        try {
+            const result = await puter.ai.chat(prompt, {
+                model: 'google/gemini-3.1-flash-lite-image'
+            });
+            if (result.message?.images?.length > 0) {
+                card.innerHTML = `<img src="${result.message.images[0].image_url.url}" alt="${prompt}" loading="lazy"><div class="image-result-prompt"><strong>Prompt:</strong> ${escapeHtml(prompt)}</div>`;
+            } else {
+                card.innerHTML = `<div class="image-loading" style="color:var(--danger);">No image generated. Try a different prompt.</div>`;
+            }
+        } catch (e) {
+            card.innerHTML = `<div class="image-loading" style="color:var(--danger);">Error: ${e.message || 'Failed to generate image'}</div>`;
+            console.error('Image gen error:', e);
+        } finally {
+            imageGenerating = false;
+            playSound(soundType);
+        }
+    }
+
+    // Image example buttons
+    document.querySelectorAll('.image-example').forEach(btn => {
+        btn.addEventListener('click', () => generateImage(btn.dataset.prompt));
+    });
 
     // ── Init ──
     initAuth();
