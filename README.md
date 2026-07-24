@@ -2,9 +2,12 @@
 
 A modern AI chat application built with **Puter.js** — no backend, no API keys, no server-side code. Just open the HTML file and start chatting with AI models from OpenAI, Anthropic, Google, and DeepSeek.
 
+**[🚀 Live Demo](https://yousofebrahimi.github.io/puter-ai-chat/)**
+
 ![PuterChat](https://img.shields.io/badge/Built%20with-Puter.js-7c3aed?style=flat-square&logo=puter)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 ![HTML](https://img.shields.io/badge/HTML-5-blue?style=flat-square&logo=html5)
+![Live](https://img.shields.io/badge/Live-Demo-22c55e?style=flat-square)
 
 ## Table of Contents
 
