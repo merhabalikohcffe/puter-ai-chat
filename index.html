@@ -495,7 +495,7 @@ let audioCtx=null;
 function getAC(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx}
 function playSound(t){if(!soundOn)return;const c=getAC(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);g.gain.value=volume*.3;
 const s={chime:{f:[880,1100,1320],d:[.08,.08,.15],t:'sine'},bell:{f:[1200,800],d:[.1,.3],t:'sine'},ding:{f:[1500],d:[.2],t:'triangle'},pop:{f:[600,900],d:[.05,.1],t:'sine'},swoosh:{f:[400,1200],d:[.15,.1],t:'sawtooth'}};
-const sd=s[t]||s.chime;o.type=sd.t;let now=c.currentTime;sd.f.forEach((f,i)=>{o.frequency.setValueAtTime(f,now);g.gain.setValueAtTime(sd.d[i]>.1?volume*.2:volume*.3,now);now+=sd.d[i]});o.start(c.currentTime);o.stop(now)}
+const sd=s[t]||s.chime;o.type=sd.t;let now=c.currentTime;sd.f.forEach((f,i)=>{o.frequency.setValueAtTime(f,now);g.gain.setValueAtTime(sd.d[i]>.1?volume*.2:volume*.3,now);now+=sd.d[i]});o.start(c.currentTime);o.stop(now);o.onended=()=>{o.disconnect();g.disconnect()}}
 
 // ── Stars ──
 async function fetchStars(){try{const r=await fetch('https://api.github.com/repos/YousofEbrahimi/puter-ai-chat');if(r.ok){const d=await r.json();const n=d.stargazers_count||0;if(n!==starsCount){starsCount=n;starsEl.textContent=n.toLocaleString();starsEl.classList.add('pop');setTimeout(()=>starsEl.classList.remove('pop'),500)}}}catch(_){}}
@@ -535,7 +535,7 @@ function createConv(){if(isStreaming){toast('Wait for response');return null}
     const c={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),title:'New Conversation',created:Date.now()};
     conversations.unshift(c);activeConvId=c.id;saveConv();renderCL();showWelcome();chatInput.focus();closeSB();return c}
 async function openConv(id){if(isStreaming)return;activeConvId=id;const c=conversations.find(x=>x.id===id);if(c)chatTitle.textContent=c.title;renderCL();const m=await loadMsgs(id);renderMsgs(m||[]);closeSB()}
-async function delConv(id){conversations=conversations.filter(x=>x.id!==id);if(isGuest)localStorage.removeItem('pc_m_'+id);else{await saveConv();await puter.kv.del('pc_m_'+id).catch(()=>{})}if(activeConvId===id){activeConvId=null;showWelcome()}renderCL();toast('Deleted')}
+async function delConv(id){conversations=conversations.filter(x=>x.id!==id);if(isGuest){localStorage.removeItem('pc_m_'+id);saveConvSync()}else{await saveConv();await puter.kv.del('pc_m_'+id).catch(()=>{})}if(activeConvId===id){activeConvId=null;showWelcome()}renderCL();toast('Deleted')}
 async function expConv(id){const c=conversations.find(x=>x.id===id);if(!c)return;const m=await loadMsgs(id);if(!m||!m.length){toast('Nothing to export');return}
     let md=`# ${c.title}\n\n`;m.forEach(x=>{md+=`### ${x.role==='user'?'You':'AI'} (${x.time||''})\n\n${x.content}\n\n---\n\n`});
     const b=new Blob([md],{type:'text/markdown'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=`${c.title.replace(/[^a-z0-9]/gi,'_').slice(0,50)}.md`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('Exported')}
