@@ -117,7 +117,8 @@
       drawer.hidden = true;
     });
     const before = drawer.querySelector('.dit[data-go="cube"]');
-    drawer.insertBefore(nav, before || null);
+    if (before?.parentNode) before.parentNode.insertBefore(nav, before);
+    else drawer.append(nav);
   }
 
   const input = section.querySelector('#music-query');
