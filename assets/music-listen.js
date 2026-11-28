@@ -319,7 +319,8 @@
     return parseSearchResponse(response);
   }
 
-  button.addEventListener('click', async () => {
+  document.addEventListener('click', async event => {
+    if (!(event.target instanceof Element) || !event.target.closest('#music-search-button')) return;
     if (searching) return;
     const query = input.value.trim();
     if (!query) {
