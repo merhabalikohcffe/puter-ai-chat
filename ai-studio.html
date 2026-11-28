@@ -80,10 +80,8 @@ table.sheet td.fe{color:var(--danger);font-weight:700}
 </style>
 <link rel="stylesheet" href="assets/fortune-sheet-app.css">
 <link rel="stylesheet" href="assets/fortune-sheet-host.css">
-<link rel="stylesheet" href="assets/vendor/lite-youtube-embed/lite-yt-embed.css">
-<link rel="stylesheet" href="assets/youtube-watch.css">
-<script src="assets/vendor/lite-youtube-embed/lite-yt-embed.js" defer></script>
-<script src="assets/youtube-watch.js" defer></script>
+<link rel="stylesheet" href="assets/music-listen.css">
+<script src="assets/music-listen.js" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -152,7 +150,7 @@ function extractRequestedWordCount(text){const m=/(?:^|\D)(\d{1,3}(?:[.,\s]\d{3}
 /* Eksik bırakılmış gezinme sistemi tamamlandı. */
 let fortuneSheetLoaded=false,fortuneSheetLoading=false;
 function loadFortuneSheet(){if(fortuneSheetLoaded){window.dispatchEvent(new Event('fortune-sheet-activate'));return}if(fortuneSheetLoading)return;fortuneSheetLoading=true;const script=document.createElement('script');script.src='assets/fortune-sheet-app.js';script.onload=()=>{fortuneSheetLoaded=true;window.dispatchEvent(new Event('fortune-sheet-activate'))};script.onerror=()=>{fortuneSheetLoading=false;toast('Tablo yüklenemedi. Bağlantıyı kontrol et.',true)};document.body.appendChild(script)}
-const VIEWS={prompt:['Prompt Atölyesi','Fikri yaz, prompt hazır olsun'],chat:['Asistan','Sor, üret, birlikte çöz'],sheet:['Akıllı Tablo','Verilerini düzenle'],lab:['Ödev & Sınav','Öğren ve hazırlan'],generator:['Oyun Oluşturucu','Fikrinden mini oyun üret'],video:['Video Editörü','Kendin kes veya cihazında otomatik düzenle'],cube:['Cube Solver','Küpü karıştır, adım adım çöz']};let currentView='prompt';
+const VIEWS={prompt:['Prompt Atölyesi','Fikri yaz, prompt hazır olsun'],chat:['Asistan','Sor, üret, birlikte çöz'],sheet:['Akıllı Tablo','Verilerini düzenle'],lab:['Ödev & Sınav','Öğren ve hazırlan'],generator:['Oyun Oluşturucu','Fikrinden mini oyun üret'],video:['Video Editörü','Kendin kes veya cihazında otomatik düzenle'],cube:['Cube Solver','Küpü karıştır, adım adım çöz'],music:['Şarkı dinle','Spotify müziğini bu sayfada dinle']};let currentView='prompt';
 function show(name){if(!VIEWS[name])name='prompt';currentView=name;$$('.view').forEach(v=>v.classList.toggle('on',v.id==='view-'+name));$$('.nav').forEach(b=>b.classList.toggle('active',b.dataset.view===name));const sheet=$('#view-sheet');if(sheet){sheet.classList.toggle('sheet-live',name==='sheet');if(name==='sheet')loadFortuneSheet()}$('#view-title').textContent=VIEWS[name][0];$('#view-sub').textContent=VIEWS[name][1];$$('.dit').forEach(b=>b.classList.toggle('active',b.dataset.go===name));if(typeof renderChatHistory==='function')renderChatHistory()}
 $$('.nav').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));$('#fortune-back-studio')?.addEventListener('click',()=>show('prompt'));const drawer=$('#drawer');function openDrawer(){drawer.hidden=false;renderChatHistory()}function closeDrawer(){drawer.hidden=true}$('#btn-menu').addEventListener('click',openDrawer);$('#drawer-close').addEventListener('click',closeDrawer);$('#drawer-bg').addEventListener('click',closeDrawer);$$('.dit').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.go);closeDrawer()}));
 
