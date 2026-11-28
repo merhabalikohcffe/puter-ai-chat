@@ -183,7 +183,7 @@ const TEMPLATES=[{name:'Web sitesi',idea:'Modern, mobil uyumlu bir web sitesi ta
 const TONES={profesyonel:'Profesyonel ve net bir dil kullan.',samimi:'Samimi, doğal ve sıcak bir ton kullan.',resmi:'Resmî ve ölçülü bir ton kullan.',esprili:'Yerinde mizah kullanan, canlı bir ton kullan.',ogretici:'Sabırlı, açıklayıcı ve öğretici bir ton kullan.'};let pCtl=null,pBusy=false,lastPrompt='',promptTarget='ai';
 $('#prompt-target').addEventListener('click',e=>{const b=e.target.closest('[data-p-target]');if(!b)return;promptTarget=b.dataset.pTarget;$$('#prompt-target [data-p-target]').forEach(x=>x.classList.toggle('on',x===b))});
 function readPrompt(){return{idea:$('#idea').value.trim(),kind:$('#kind').value,count:Math.max(1,Math.min(10000,Number($('#count').value)||250)),lang:$('#lang').value,mode:$('#mode').value,target:$('#target').value,cppStandard:$('#cpp-standard').value,tone:$('#tone').value,extra:$('#extra').value.trim(),purpose:promptTarget}}
-function metaPrompt(p){const kind=p.kind==='auto'?(p.idea.match(/c\+\+|cpp|stl|qt|cmake|derleyici/i)?'cpp':p.idea.match(/kod|python|html|javascript|uygulama/i)?'kod':p.idea.match(/logo|resim|görsel|poster/i)?'gorsel':'yazi'):p.kind;const direct=p.purpose==='user';const purpose=direct?'Kullanıcı “Senin yapmanı istiyorum” seçti. Prompt yazma veya görevi başka bir AI’a devretme; kullanıcının istediği işi doğrudan yap ve tamamlanmış, kullanılabilir sonucu ver.':'Kullanıcı “Bir yapay zekâya söylemek istiyorum” seçti. Aşağıdaki bilgileri başka bir yapay zekânın doğrudan uygulayabileceği açık bir prompta dönüştür.';return`${direct?'Sen doğrudan işi yapan uzman bir asistansın.':'Sen deneyimli bir prompt mühendisisin.'}\n\nFİKİR: ${p.idea}\n\nKULLANIM AMACI: ${purpose}\nALAN: ${KIND_HINT[kind]}\nHEDEF ARAÇ: ${p.target}\nC++ STANDARDI: ${kind==='cpp'?p.cppStandard:'Uygulanmaz'}\nTON: ${TONES[p.tone]||'Uygun tonu kendin seç.'}\nEK BİLGİ: ${p.extra||'Yok'}\nDİL: ${p.lang}\nHEDEF UZUNLUK: Tam olarak ${p.count} kelime hedefle. Her boşlukla ayrılan parça bir kelimedir; başlıkları da say. Yanıtı bitirmeden önce kelime sayısını kontrol et ve gerekirse düzenle; kısa bir özetle yetinme.\n\n${direct?'Görevi doğrudan yerine getir. Gerekiyorsa açıklama, adımlar, örnek veya eksiksiz kod ekle. Yalnızca kullanıcıya teslim edilecek nihai cevabı yaz.':'Prompt şu unsurları içersin: Rol, Amaç, Bağlam, Görev, Uygulama adımları, Çıktı biçimi, Kalite ölçütleri ve kaçınılacak hatalar. Kullanıcının vermediği isim, tarih, marka veya veri uydurma; gerekiyorsa [doldurulacak alan] kullan. Çıktıda yalnızca son prompt olsun; giriş veya açıklama ekleme.'}`}
+function metaPrompt(p){const kind=p.kind==='auto'?(p.idea.match(/c\+\+|cpp|stl|qt|cmake|derleyici/i)?'cpp':p.idea.match(/kod|python|html|javascript|uygulama/i)?'kod':p.idea.match(/logo|resim|görsel|poster/i)?'gorsel':'yazi'):p.kind;const direct=p.purpose==='user';const purpose=direct?'Kullanıcı “Senin yapmanı istiyorum” seçti. Prompt yazma veya görevi başka bir AI’a devretme; kullanıcının istediği işi doğrudan yap ve tamamlanmış, kullanılabilir sonucu ver.':'Kullanıcı “Bir yapay zekâya söylemek istiyorum” seçti. Aşağıdaki bilgileri başka bir yapay zekânın doğrudan uygulayabileceği açık bir prompta dönüştür.';return`${direct?'Sen doğrudan işi yapan uzman bir asistansın.':'Sen deneyimli bir prompt mühendisisin.'}\n\nFİKİR: ${p.idea}\n\nKULLANIM AMACI: ${purpose}\nALAN: ${KIND_HINT[kind]}\nHEDEF ARAÇ: ${p.target}\nC++ STANDARDI: ${kind==='cpp'?p.cppStandard:'Uygulanmaz'}\nTON: ${TONES[p.tone]||'Uygun tonu kendin seç.'}\nEK BİLGİ: ${p.extra||'Yok'}\nDİL: ${p.lang}\nHEDEF UZUNLUK: ${p.count} kelime hedefle. Kabul edilen aralık ${Math.max(1,p.count-10)}–${p.count+20} kelimedir. Her boşlukla ayrılan parça bir kelimedir; başlıkları da say. Yanıtı bitirmeden önce sayımı kontrol et; aralık dışında kalıyorsa baştan üret ve kısa özetle yetinme.\n\n${direct?'Görevi doğrudan yerine getir. Gerekiyorsa açıklama, adımlar, örnek veya eksiksiz kod ekle. Yalnızca kullanıcıya teslim edilecek nihai cevabı yaz.':'Prompt şu unsurları içersin: Rol, Amaç, Bağlam, Görev, Uygulama adımları, Çıktı biçimi, Kalite ölçütleri ve kaçınılacak hatalar. Kullanıcının vermediği isim, tarih, marka veya veri uydurma; gerekiyorsa [doldurulacak alan] kullan. Çıktıda yalnızca son prompt olsun; giriş veya açıklama ekleme.'}`}
 function showResult(t,p){lastPrompt=t;$('#presult').hidden=false;$('#pout').textContent=t;$('#pmeta').textContent=countWords(t)+' kelime'+(p?' / '+p.count:'');$('#presult .spec-title').textContent=p?.purpose==='user'?'Hazır sonuç':'Hazır prompt';}
 function setPBusy(b){pBusy=b;$('#btn-make').disabled=b;$('#btn-clarify').disabled=b;$('#btn-stop').hidden=!b;$('#btn-make').textContent=b?'Hazırlanıyor...':'Prompt oluştur'}
 function histAdd(p,t){const a=jget('atolye.hist',[]);a.unshift({idea:p.idea,kind:p.kind,text:t,ts:Date.now()});jset('atolye.hist',a.slice(0,15));renderHist()}
@@ -197,45 +197,38 @@ async function generatePrompt(){
  $('#pmsg').textContent=p.purpose==='user'?'İstediğin işi yapıyor...':'Prompt hazırlanıyor...';
  $('#presult').hidden=true;
  try{
-  const goal=p.count;let text='';let attempts=0;
+  const goal=p.count,minWords=Math.max(1,goal-10),maxWords=goal+20;let text='',attempts=0,maxAttempts=8;
   if(goal<=1800){
-   const first=await ask(metaPrompt(p),{signal:pCtl.signal,system:p.purpose==='user'?'İşi doğrudan yapan, sonuç odaklı bir asistansın.':'Sen çok titiz, yaratıcı ve sonuç odaklı bir prompt mühendisliği asistanısın.'});
-   text=(first.text||'').trim();
-   while(text&&countWords(text)!==goal&&attempts<8){
-    const actual=countWords(text),under=actual<goal;
-    $('#pmsg').textContent=`Kelime kontrolü: ${actual}/${goal}. ${under?'Eksik kısım tamamlanıyor...':'Fazlalık düzenleniyor...'}`;
-    const editInstruction=under
-     ?`Aşağıdaki nihai ${p.purpose==='user'?'yanıtı':'promptu'} anlamını ve iyi kısımlarını koruyarak genişlet. Eksik örnek, açıklama, adım veya gerekli ayrıntıları ekle; tekrar ve dolgu kullanma.`
-     :`Aşağıdaki nihai ${p.purpose==='user'?'yanıtı':'promptu'} kısalt. Ana anlamı, gerekli bilgileri ve önemli örnekleri koru; tekrarları ve ikincil ayrıntıları çıkar.`;
-    const more=await ask(`${editInstruction} Çıktı tam olarak ${goal} kelime olmalı. Kelime sayarken boşlukla ayrılan her parçayı bir kelime say ve başlıkları da dâhil et; göndermeden önce sayımı kontrol et. Yalnızca düzenlenmiş son metni döndür.
-
-MEVCUT METİN:
-${text}`,{signal:pCtl.signal,system:'Metin uzunluğu ve kalite konusunda titiz bir editörsün. İstenen kelime sayısını gerçek çıktıda kontrol et; sayıyı tutturmak için anlamsız dolgu ekleme.'});
-    const revised=(more.text||'').trim();
-    if(!revised||Math.abs(countWords(revised)-goal)>=Math.abs(actual-goal))break;
-    text=revised;attempts++;
+   const system=p.purpose==='user'?'İşi doğrudan yapan, sonuç odaklı bir asistansın.':'Sen çok titiz, yaratıcı ve sonuç odaklı bir prompt mühendisliği asistanısın.';
+   while(attempts<maxAttempts){
+    const actual=countWords(text);
+    if(text&&actual>=minWords&&actual<=maxWords)break;
+    $('#pmsg').textContent=attempts===0?'İlk metin hazırlanıyor...':`Deneme ${attempts+1}/${maxAttempts}: ${actual} kelime kabul aralığı ${minWords}–${maxWords} dışında; baştan yazılıyor...`;
+    const retryNote=attempts===0?'':`\n\nKELİME SAYISI DENETİMİ: Önceki deneme ${actual} kelimeydi ve kabul edilen ${minWords}–${maxWords} kelime aralığının dışındaydı. Önceki metni düzenlemeye çalışma; aynı isteği baştan, yeni bir tam metin olarak üret. Hedef ${goal} kelimedir. Boşlukla ayrılan her parça bir kelime, başlıklar da sayılır. Yanıtı vermeden önce say; ${minWords}–${maxWords} aralığının dışındaysa yeniden yaz.`;
+    const result=await ask(metaPrompt(p)+retryNote,{signal:pCtl.signal,system:system+' Kelime hedefinde titiz ol. Her boşlukla ayrılan parçayı bir kelime say, başlıkları dâhil et ve çıktıyı göndermeden önce kontrol et.'});
+    text=(result.text||'').trim();attempts++;
    }
   }else{
+   maxAttempts=4;
    const base=metaPrompt(p);
-   while(countWords(text)<goal-10&&attempts<16){
-    const remaining=goal-countWords(text),chunk=Math.min(950,remaining);
-    $('#pmsg').textContent=`Prompt parçaları hazırlanıyor: ${countWords(text)}/${goal} kelime...`;
-    const task=text?`Önceki bölümün devamını yaz. Tekrar giriş yapma, özetleme ve sonuçlandırma. Yeni bölümde farklı ayrıntılar, uygulama adımları, örnekler, hata durumları ve kalite ölçütleri ekle. Yaklaşık ${chunk} kelime yaz.
-
-ÖNCEKİ BÖLÜMÜN SONU:
-${text.slice(-1800)}`:`Uzun promptun ilk bölümünü yaz. Rol, amaç, bağlam ve kapsamı kur. Yaklaşık ${chunk} kelime yaz.`;
-    const part=await ask(`${base}
-
-${task}
-
-Bu bir parça üretimidir; yalnızca bu parçayı yaz.`,{signal:pCtl.signal,system:'Uzun bir promptu tutarlı parçalar hâlinde üreten, tekrar etmeyen bir prompt editörüsün.'});
-    const piece=(part.text||'').trim();if(!piece)break;text+=(text?'\n\n':'')+piece;attempts++;
+   while(attempts<maxAttempts){
+    const previousWords=countWords(text);
+    if(text&&previousWords>=minWords&&previousWords<=maxWords)break;
+    const retryNote=attempts===0?'':`\n\nÖNCEKİ TAM ÜRETİM ${previousWords} kelimeydi; kabul aralığı ${minWords}–${maxWords}. Bu yeni denemede önceki metni sürdürme veya özetleme; metni baştan üret ve aralıkta bitir.`;
+    text='';let partNo=0;
+    while(countWords(text)<minWords&&partNo<64){
+     const remaining=Math.max(1,goal-countWords(text)),chunk=Math.min(2500,remaining);partNo++;
+     $('#pmsg').textContent=`Uzun metin · deneme ${attempts+1}/${maxAttempts}, parça ${partNo}: ${countWords(text)}/${goal} kelime`;
+     const task=text?`Önceki bölümün devamını yaz. Tekrar giriş yapma, özetleme ve sonuçlandırma. Yeni bölümde farklı ayrıntılar, uygulama adımları, örnekler, hata durumları ve kalite ölçütleri ekle. Yaklaşık ${chunk} kelime yaz.\n\nÖNCEKİ BÖLÜMÜN SONU:\n${text.split(/\s+/).slice(-900).join(' ')}`:`Uzun metnin ilk bölümünü yaz. Giriş ve kapsamı kur. Yaklaşık ${chunk} kelime yaz.`;
+     const part=await ask(`${base}${retryNote}\n\n${task}\n\nBu bir parça üretimidir; yalnızca bu parçayı yaz.`,{signal:pCtl.signal,system:'Uzun metni tutarlı parçalar hâlinde üret. İstenen toplam kelime sayısı aralığına ulaş; tekrar etme ve metni hedefin dışına taşırma.'});
+     const piece=(part.text||'').trim();if(!piece)break;text+=(text?'\n\n':'')+piece;
+    }
+    attempts++;
    }
-   if(countWords(text)>goal+10)text=text.split(/\s+/).slice(0,goal).join(' ');
   }
   showResult(text,p);histAdd(p,text);
   const finalWords=countWords(text);
-  $('#pmsg').textContent=finalWords===goal?`Hazır: ${finalWords}/${goal} kelime.`:`Hazır: ${finalWords}/${goal} kelime. Model hedefe tam ulaşamadı; Tekrar yaz ile yeniden deneyebilirsin.`;
+  $('#pmsg').textContent=finalWords>=minWords&&finalWords<=maxWords?`Hazır: ${finalWords} kelime (kabul aralığı ${minWords}–${maxWords}).`:`Hedef aralığı tutmadı: ${finalWords} kelime. Kabul edilen aralık ${minWords}–${maxWords}; ${maxAttempts} denemeden sonra durdu. “Tekrar yaz” ile yeniden deneyebilirsin.`;
  }catch(e){$('#pmsg').textContent=errText(e);toast(errText(e),true)}finally{setPBusy(false);pCtl=null}
 }
 $('#pf').addEventListener('submit',e=>{e.preventDefault();generatePrompt()});$('#btn-make').addEventListener('click',e=>{e.preventDefault();generatePrompt()});$('#btn-retry').addEventListener('click',e=>{e.preventDefault();generatePrompt()});$('#btn-stop').addEventListener('click',()=>pCtl?.abort());$('#btn-copy').addEventListener('click',()=>copyText(lastPrompt));$('#btn-again').addEventListener('click',generatePrompt);$('#btn-test').addEventListener('click',async()=>{if(!lastPrompt)return;if(!AI.available()){toast('PuterChat bağlantısı yüklenemedi. Sayfayı yenile.',true);return}$('#ptest-wrap').hidden=false;$('#ptest').textContent='Yanıt hazırlanıyor...';try{const r=await ask(lastPrompt);mdRender(r.text,$('#ptest'))}catch(e){$('#ptest').textContent=errText(e)}});$('#tweak').addEventListener('submit',async e=>{e.preventDefault();const instruction=$('#tweak-in').value.trim();if(!instruction||!lastPrompt)return;try{const r=await ask('Aşağıdaki promptu şu isteğe göre düzenle: '+instruction+'\n\nPROMPT:\n'+lastPrompt+'\n\nYalnızca düzenlenmiş promptu döndür.');showResult(r.text);$('#tweak-in').value=''}catch(e){toast(errText(e),true)}});$('#btn-hclear').addEventListener('click',()=>{jset('atolye.hist',[]);renderHist()});TEMPLATES.forEach(t=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=t.name;b.onclick=()=>{$('#idea').value=t.idea;$('#kind').value=t.kind};$('#tpl').append(b)});renderHist();
