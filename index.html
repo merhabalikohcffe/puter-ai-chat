@@ -12,8 +12,6 @@
     <meta name="theme-color" content="#0a0a1a">
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="apple-touch-icon" href="assets/logo.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://js.puter.com/v2/"></script>
     <link rel="manifest" href="manifest.webmanifest">
     <style>
@@ -36,9 +34,6 @@
         .star-link{display:flex;align-items:center;gap:4px;background:var(--glass);border:1px solid var(--glass-b);border-radius:14px;padding:2px 7px 2px 5px;cursor:pointer;transition:all .2s;text-decoration:none;color:var(--txt2);font-size:10px}
         .star-link:hover{border-color:#f59e0b;color:#f59e0b}
         .star-link svg{width:12px;height:12px}
-        .star-cnt{font-weight:600;color:#f59e0b}
-        .star-cnt.pop{animation:pop .5s ease}
-        @keyframes pop{0%{transform:scale(1)}30%{transform:scale(1.4)}100%{transform:scale(1)}}
         .ver{background:var(--glass);border:1px solid var(--glass-b);border-radius:10px;padding:2px 6px;font-size:9px;font-weight:600}
         .creator a{color:var(--accent);text-decoration:none;font-weight:500}.creator a:hover{text-decoration:underline}
 
@@ -235,9 +230,6 @@
         .btn-snd-i:hover{box-shadow:0 3px 14px rgba(124,58,237,.5);transform:scale(1.05)}
         .btn-snd-i:disabled{opacity:.3;cursor:not-allowed;transform:none;box-shadow:none}
         .btn-stp{background:var(--red);display:none}.btn-stp:hover{background:#dc2626}.btn-stp.vis{display:flex}
-        .btn-voice{background:var(--glass);border:1px solid var(--glass-b);color:var(--txt3)}
-        .btn-voice:hover{border-color:var(--accent);color:var(--txt)}.btn-voice.recording{border-color:var(--red);color:var(--red);animation:pulse-rec 1s infinite}
-        @keyframes pulse-rec{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.3)}50%{box-shadow:0 0 0 6px rgba(239,68,68,0)}}
         .hint{text-align:center;font-size:9px;color:var(--txt3);margin-top:5px}
 
         /* ── Keyboard Shortcuts Modal ── */
@@ -277,7 +269,7 @@
 
 <div class="topbar">
     <div class="topbar-l">
-        <a class="star-link" href="https://github.com/merhabaikofdffffffffffffffff/puter-ai-chat" target="_blank"><svg viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.782 1.4 8.172L12 19.896l-7.334 3.269 1.4-8.172L.132 9.211l8.2-1.193z"/></svg><span>Star</span><span class="star-cnt" id="starsCnt">—</span></a>
+        <a class="star-link" href="https://github.com/merhabaikofdffffffffffffffff/puter-ai-chat" target="_blank"><svg viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.782 1.4 8.172L12 19.896l-7.334 3.269 1.4-8.172L.132 9.211l8.2-1.193z"/></svg><span>GitHub</span></a>
         <span class="ver">v2.0</span>
     </div>
     <div class="topbar-r">
@@ -300,7 +292,6 @@
             <div class="shortcut-row"><span class="shortcut-desc">New conversation</span><span class="shortcut-key">Ctrl + N</span></div>
             <div class="shortcut-row"><span class="shortcut-desc">Toggle sidebar</span><span class="shortcut-key">Ctrl + B</span></div>
             <div class="shortcut-row"><span class="shortcut-desc">Search conversations</span><span class="shortcut-key">Ctrl + K</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Toggle voice input</span><span class="shortcut-key">Ctrl + M</span></div>
             <div class="shortcut-row"><span class="shortcut-desc">Show shortcuts</span><span class="shortcut-key">Ctrl + /</span></div>
             <div class="shortcut-row"><span class="shortcut-desc">Close panels</span><span class="shortcut-key">Escape</span></div>
         </div>
@@ -434,7 +425,6 @@
             <div class="sp-bar" id="spBar"><label>System Prompt</label><textarea class="sp-in" id="spInput" rows="2" placeholder="Optional instructions..."></textarea></div>
             <div class="ir">
                 <textarea class="ci-in" id="chatInput" rows="1" placeholder="Message PuterChat..." aria-label="Message"></textarea>
-                <button type="button" class="btn-i btn-voice" id="btnVoice" title="Voice input (Ctrl+M)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
                 <button type="button" class="btn-i btn-snd-i" id="btnSend" disabled aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
                 <button type="button" class="btn-i btn-stp" id="btnStop" title="Stop"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
             </div>
@@ -446,10 +436,10 @@
 <script>
 (()=>{
 'use strict';
-let currentUser=null,isGuest=false,currentModel='openai/gpt-5.4-nano';
+let currentModel='openai/gpt-5.4-nano';
 let conversations=[],activeConvId=null,isStreaming=false,abortCtrl=null;
 let activePersona=null,soundOn=false,volume=0.5,soundType='chime';
-let starsCount=0,currentMode='chat',imgGen=false,recording=false;
+let currentMode='chat',imgGen=false;
 
 const $=id=>document.getElementById(id);
 
@@ -463,8 +453,8 @@ const btnClear=$('btnClear'),toastEl=$('toast'),spBar=$('spBar'),spInput=$('spIn
 const btnSpToggle=$('btnSpToggle'),btnSound=$('btnSound'),volSlider=$('volSlider');
 const sndSelect=$('sndSelect'),personaBar=$('personaBar'),apTag=$('apTag');
 const imagePanel=$('imagePanel'),imgResults=$('imgResults'),imgWelcome=$('imgWelcome');
-const imgCount=$('imgCount'),imgModel=$('imgModel'),starsEl=$('starsCnt');
-const btnVoice=$('btnVoice'),searchInput=$('searchInput');
+const imgCount=$('imgCount'),imgModel=$('imgModel');
+const searchInput=$('searchInput');
 const shortcutsModal=$('shortcutsModal'),closeShortcuts=$('closeShortcuts');
 
 // ── Sound ──
@@ -474,10 +464,6 @@ function playSound(t){if(!soundOn)return;const c=getAC(),o=c.createOscillator(),
 const s={chime:{f:[880,1100,1320],d:[.08,.08,.15],t:'sine'},bell:{f:[1200,800],d:[.1,.3],t:'sine'},ding:{f:[1500],d:[.2],t:'triangle'},pop:{f:[600,900],d:[.05,.1],t:'sine'},swoosh:{f:[400,1200],d:[.15,.1],t:'sawtooth'}};
 const sd=s[t]||s.chime;o.type=sd.t;let now=c.currentTime;sd.f.forEach((f,i)=>{o.frequency.setValueAtTime(f,now);g.gain.setValueAtTime(sd.d[i]>.1?volume*.2:volume*.3,now);now+=sd.d[i]});o.start(c.currentTime);o.stop(now);o.onended=()=>{o.disconnect();g.disconnect()}}
 
-// ── Stars ──
-async function fetchStars(){try{const r=await fetch('https://api.github.com/repos/merhabaikofdffffffffffffffff/puter-ai-chat');if(r.ok){const d=await r.json();const n=d.stargazers_count||0;if(n!==starsCount){starsCount=n;starsEl.textContent=n.toLocaleString();starsEl.classList.add('pop');setTimeout(()=>starsEl.classList.remove('pop'),500)}}}catch(_){}}
-function startStars(){fetchStars();setInterval(fetchStars,30000)}
-
 // ── Helpers ──
 function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
 let tt;function toast(m){toastEl.textContent=m;toastEl.classList.add('vis');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('vis'),2500)}
@@ -485,7 +471,6 @@ function timeStr(){return new Date().toLocaleTimeString([],{hour:'2-digit',minut
 
 // ── Guest mode: no app-level sign-in; conversation history stays in this browser ──
 function initGuest(){
-    isGuest=true;
     sbFooter.style.display='flex';
     uAvText.textContent='G';
     uName.textContent='Guest';
@@ -497,10 +482,9 @@ function initGuest(){
 // ── Storage ──
 function loadConvSync(){try{const r=localStorage.getItem('pc_convs');if(r)conversations=JSON.parse(r)}catch(_){}}
 function saveConvSync(){try{localStorage.setItem('pc_convs',JSON.stringify(conversations))}catch(_){}}
-async function loadConvs(){if(isGuest){loadConvSync();renderCL();return}if(!currentUser)return;try{const r=await puter.kv.get('pc_convs');if(r){conversations=JSON.parse(r);renderCL()}}catch(_){}}
-async function saveConv(){if(isGuest){saveConvSync();return}if(!currentUser)return;try{await puter.kv.set('pc_convs',JSON.stringify(conversations))}catch(_){}}
-async function loadMsgs(id){if(isGuest){try{const r=localStorage.getItem('pc_m_'+id);return r?JSON.parse(r):[]}catch(_){return[]}}if(!currentUser)return null;try{const r=await puter.kv.get('pc_m_'+id);return r?JSON.parse(r):null}catch(_){return null}}
-async function saveMsgs(id,m){if(isGuest){try{localStorage.setItem('pc_m_'+id,JSON.stringify(m))}catch(_){toast('Storage full')}return}if(!currentUser)return;try{await puter.kv.set('pc_m_'+id,JSON.stringify(m))}catch(_){}}
+function saveConv(){saveConvSync()}
+function loadMsgs(id){try{const r=localStorage.getItem('pc_m_'+id);return r?JSON.parse(r):[]}catch(_){return[]}}
+function saveMsgs(id,m){try{localStorage.setItem('pc_m_'+id,JSON.stringify(m))}catch(_){toast('Storage full')}}
 
 // ── Conv List ──
 function renderCL(q=''){
@@ -517,23 +501,23 @@ function createConv(){if(isStreaming){toast('Wait for response');return null}
     const c={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),title:'New Conversation',created:Date.now()};
     conversations.unshift(c);activeConvId=c.id;saveConv();renderCL();showWelcome();chatInput.focus();closeSB();return c}
 async function openConv(id){if(isStreaming)return;activeConvId=id;const c=conversations.find(x=>x.id===id);if(c)chatTitle.textContent=c.title;renderCL();const m=await loadMsgs(id);renderMsgs(m||[]);closeSB()}
-async function delConv(id){conversations=conversations.filter(x=>x.id!==id);if(isGuest){localStorage.removeItem('pc_m_'+id);saveConvSync()}else{await saveConv();await puter.kv.del('pc_m_'+id).catch(()=>{})}if(activeConvId===id){activeConvId=null;showWelcome()}renderCL();toast('Deleted')}
+async function delConv(id){conversations=conversations.filter(x=>x.id!==id);localStorage.removeItem('pc_m_'+id);saveConvSync();if(activeConvId===id){activeConvId=null;showWelcome()}renderCL();toast('Deleted')}
 async function expConv(id){const c=conversations.find(x=>x.id===id);if(!c)return;const m=await loadMsgs(id);if(!m||!m.length){toast('Nothing to export');return}
     let md=`# ${c.title}\n\n`;m.forEach(x=>{md+=`### ${x.role==='user'?'You':'AI'} (${x.time||''})\n\n${x.content}\n\n---\n\n`});
     const b=new Blob([md],{type:'text/markdown'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=`${c.title.replace(/[^a-z0-9]/gi,'_').slice(0,50)}.md`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('Exported')}
 function showWelcome(){chatTitle.textContent='New Conversation';messagesEl.innerHTML='';messagesEl.appendChild(welcomeEl);welcomeEl.style.display='flex'}
 
 // ── Clear All ──
-btnClear.addEventListener('click',async()=>{if(!conversations.length){toast('Nothing to clear');return}if(!confirm('Delete all?'))return;
-    if(!isGuest){for(const c of conversations)await puter.kv.del('pc_m_'+c.id).catch(()=>{})}else{for(const c of conversations)localStorage.removeItem('pc_m_'+c.id)}
-    conversations=[];activeConvId=null;saveConv();renderCL();showWelcome();toast('All cleared')});
+btnClear.addEventListener('click',()=>{if(!conversations.length){toast('Nothing to clear');return}if(!confirm('Delete all?'))return;
+    for(const c of conversations)localStorage.removeItem('pc_m_'+c.id);
+    conversations=[];activeConvId=null;saveConvSync();renderCL();showWelcome();toast('All cleared')});
 
 // ── Messages ──
 function renderMsgs(m){messagesEl.innerHTML='';if(!m.length){showWelcome();return}welcomeEl.style.display='none';m.forEach(x=>addMsg(x.role,x.content,false,x.time));scrollBot()}
 function addMsg(role,content,anim=true,time){
     welcomeEl.style.display='none';const d=document.createElement('div');d.className=`msg ${role==='user'?'user':'ai'}`;
     const avUrl=role==='user'?'assets/user-avatar.png':'assets/ai-avatar.png';
-    const avFallback=role==='user'?(currentUser?.username?.[0]?.toUpperCase()||(isGuest?'G':'U')):'✦';
+    const avFallback=role==='user'?'G':'✦';
     const ts=time||timeStr();
     const actBtns=role==='ai'?`<div class="msg-act"><button onclick="window._copyMsg(this)" title="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div>`:'';
     d.innerHTML=`<div class="msg-av"><img src="${avUrl}" alt="" onerror="this.outerHTML='<div class=msg-av-text>${avFallback}</div>'"></div><div class="msg-bd"><div class="msg-lb">${role==='user'?'You':'AI'} <span class="msg-time">${ts}</span>${actBtns}</div><div class="msg-ct">${renderMD(content)}</div></div>`;
@@ -612,21 +596,6 @@ async function genImage(prompt){
     }imgGen=false;playSound(soundType)}
 window._dl=(url,prompt)=>{const a=document.createElement('a');a.href=url;a.download=`puterchat_${prompt.replace(/[^a-z0-9]/gi,'_').slice(0,40)}.png`;a.click();toast('Downloaded')};
 
-// ── Voice Input ──
-let recognition=null;
-function initVoice(){if(!('webkitSpeechRecognition' in window||'SpeechRecognition' in window))return null;
-    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const r=new SR();r.continuous=false;r.interimResults=true;r.lang='en-US';
-    r.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;chatInput.value=t;resizeIn()};
-    r.onend=()=>{recording=false;btnVoice.classList.remove('recording')};
-    r.onerror=()=>{recording=false;btnVoice.classList.remove('recording')};
-    return r}
-
-btnVoice.addEventListener('click',()=>{
-    if(!recognition)recognition=initVoice();if(!recognition){toast('Voice not supported');return}
-    if(recording){recognition.stop();recording=false;btnVoice.classList.remove('recording')}
-    else{recognition.start();recording=true;btnVoice.classList.add('recording');toast('Listening...')}
-});
-
 // ── Mode Toggle ──
 function switchMode(mode){currentMode=mode;document.querySelectorAll('.mode-b').forEach(b=>b.classList.toggle('act',b.dataset.mode===mode));
     if(mode==='chat'){imagePanel.classList.remove('vis');messagesEl.style.display='';personaBar.style.display='';chatInput.placeholder='Message PuterChat...'}
@@ -682,13 +651,12 @@ document.addEventListener('keydown',e=>{
         if(e.key==='n'||e.key==='N'){e.preventDefault();createConv();chatInput.focus()}
         if(e.key==='b'||e.key==='B'){e.preventDefault();sidebar.classList.toggle('open');overlay.classList.toggle('vis')}
         if(e.key==='k'||e.key==='K'){e.preventDefault();searchInput.focus();sidebar.classList.add('open');overlay.classList.add('vis')}
-        if(e.key==='m'||e.key==='M'){e.preventDefault();btnVoice.click()}
         if(e.key==='/'){e.preventDefault();shortcutsModal.classList.toggle('vis')}
     }
 });
 
 // ── Init ──
-initGuest();startStars();
+initGuest();
 })();
 </script>
 </body>
