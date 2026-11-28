@@ -378,7 +378,7 @@
       clearButton.disabled = false;
       button.textContent = oldLabel;
     }
-  });
+  }, true);
 
   input.addEventListener('keydown', event => {
     if (event.key === 'Enter') {
