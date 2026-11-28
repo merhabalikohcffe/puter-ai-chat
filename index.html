@@ -73,6 +73,14 @@ table.sheet td.fe{color:var(--danger);font-weight:700}
 .cube-pal{display:flex;gap:6px}.cube-pal button{width:32px;height:32px;border-radius:8px;border:2px solid var(--line);padding:0}.cube-pal button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--accent)}
 </style>
     <script src="https://js.puter.com/v2/"></script>
+
+<style>
+#view-sheet.sheet-welcome-only{position:relative;overflow:hidden;padding:0!important}
+#view-sheet.sheet-welcome-only>.xl{display:none!important}
+#view-sheet.sheet-welcome-only>.sheet-welcome-screen{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:#e9e9e9}
+#view-sheet.sheet-welcome-only .sheet-welcome-screen img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+#stage:has(#view-sheet.on){padding-bottom:0}
+</style>
 </head>
 <body>
 <div class="app" id="app">
@@ -93,7 +101,7 @@ table.sheet td.fe{color:var(--danger);font-weight:700}
 <section class="card" id="phist" hidden><div class="row" style="justify-content:space-between"><h2 class="sec">Geçmiş</h2><button class="btn sm" id="btn-hclear">Geçmişi temizle</button></div><ul class="hist" id="hist-list"></ul></section>
 </div></section>
 <section class="view fill" id="view-chat"><div class="chat"><div class="msgs" id="msgs" aria-live="polite"></div><div class="chips" id="csug"></div><form class="composer" id="cform"><textarea id="cin" rows="2" placeholder="Bir şey sor, kod yaz, hata ayıkla... (Enter gönderir, Shift + Enter yeni satır)"></textarea><div class="row" id="cpp-chat-tools" hidden><span class="hint">C++ ayarları</span><select id="cpp-chat-standard" aria-label="C++ standardı"><option value="C++17">C++17</option><option value="C++20" selected>C++20</option><option value="C++23">C++23</option></select><select id="cpp-chat-compiler" aria-label="Derleyici"><option value="GCC / g++">GCC / g++</option><option value="Clang / clang++">Clang / clang++</option><option value="MSVC / cl">MSVC / cl</option></select></div><div class="row long-tools"><label class="hint"><input type="checkbox" id="long-mode"> Çok uzun metin modu</label><input type="number" id="long-count" min="1000" max="100000" value="10000" style="width:125px" aria-label="Hedef kelime sayısı"><span class="hint">1.000–100.000 kelime</span></div><div class="c-row"><div class="row"><select id="cmode"><option value="genel">Genel</option><option value="kod">Kod uzmanı</option><option value="cpp">C++ uzmanı</option><option value="yaratici">Yaratıcı</option><option value="ogretmen">Öğretmen</option><option value="gorsel">Görsel prompt yazarı</option></select><button type="button" class="btn sm" id="cpaste">Panodan yapıştır</button><button type="button" class="btn sm" id="cclear">Sohbeti temizle</button></div><div class="row"><span class="msg" id="cstatus"></span><button type="button" class="btn danger" id="cstop" hidden>Durdur</button><button class="btn primary" id="csend">Gönder</button></div></div></form><section class="card" id="long-result" hidden style="margin-top:12px"><div class="row" style="justify-content:space-between"><b>Uzun metin sonucu</b><div class="row"><span class="msg" id="long-meta"></span><button class="btn sm" id="long-copy" type="button">Kopyala</button><button class="btn sm" id="long-download" type="button">TXT indir</button></div></div><textarea id="long-out" rows="14" readonly style="margin-top:10px"></textarea></section></div></section>
-<section class="view fill" id="view-sheet"><div class="xl">
+<section class="view fill sheet-welcome-only" id="view-sheet"><div class="sheet-welcome-screen" aria-label="Tablo açılış ekranı"><img src="assets/table-welcome.png" alt="Excel benzeri boş çalışma sayfası"></div><div class="xl">
 <div class="xl-top"><span class="xl-logo">X</span><button class="xl-qa" id="qa-undo" title="Undo">↶</button><button class="xl-qa" id="qa-redo" title="Redo">↷</button><span class="xl-ttl">Book1 &nbsp;-&nbsp; Excel</span><label class="xl-search"><span>⌕</span><input id="xl-find" placeholder="Search" autocomplete="off" aria-label="Search"></label></div>
 <div class="xl-tabs" id="xl-tabs"><button data-t="file">File</button><button data-t="home" class="on">Home</button><button data-t="ins">Insert</button><button data-t="draw">Draw</button><button data-t="pl">Page Layout</button><button data-t="fx">Formulas</button><button data-t="data">Data</button><button data-t="rev">Review</button><button data-t="view">View</button><button data-t="auto">Automate</button><button data-t="help">Help</button></div>
 <div class="xl-ribbon" id="xl-ribbon"></div>
