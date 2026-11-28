@@ -21,6 +21,8 @@
     'Geçerli bir Spotify bağlantısı/URI ya da YouTube video bağlantısı gir.',
     'Bu bağlantı tanınmadı. Şarkı adı yazabilir veya YouTube/Spotify bağlantısı kullanabilirsin.',
     'YouTube oynatıcısı', 'Spotify oynatıcı', 'YouTube oynatıcı hazır.', 'Spotify oynatıcı hazır.',
+    'Ses seviyesi', 'Ses seviyesi yalnızca YouTube oynatıcısında bu sayfadan ayarlanabilir. Spotify sesini Spotify oynatıcısının kendi kontrollerinden değiştir.',
+    'YouTube ses kontrolü yüklenemedi. Ses seviyesini oynatıcının kendi kontrollerinden ayarlayabilirsin.',
     'Puter AI araması başarısız oldu. Oturumunu kontrol edip yeniden dene.',
     'Puter AI boş yanıt verdi. Tekrar dene.', 'Arama sonuçları okunamadı. Yeniden dene.',
     'Burada çalınamadı; kaynağı yeni sekmede açabilirsin.',
@@ -68,6 +70,12 @@
           <div class="music-player-slot" id="music-player-slot" aria-label="Müzik oynatıcı">
             <div class="music-empty"><span class="music-empty-icon" aria-hidden="true">♫</span><p>Şarkı bağlantısı veya arama sonucu seç.</p></div>
           </div>
+          <div class="music-volume-control" id="music-volume-control" hidden>
+            <label for="music-volume">Ses seviyesi</label>
+            <input id="music-volume" type="range" min="0" max="100" step="1" value="80" aria-label="Ses seviyesi">
+            <output id="music-volume-value" for="music-volume">80%</output>
+          </div>
+          <p class="hint music-volume-note">Ses seviyesi yalnızca YouTube oynatıcısında bu sayfadan ayarlanabilir. Spotify sesini Spotify oynatıcısının kendi kontrollerinden değiştir.</p>
           <p class="hint music-note">YouTube veya Spotify oynatma, kaynağın gömme, hesap ve bölge koşullarına bağlıdır. Bazı içerikler gömülü oynatılamayabilir.</p>
         </section>
         <aside class="card">
@@ -126,6 +134,9 @@
   const button = section.querySelector('#music-search-button');
   const clearButton = section.querySelector('#music-clear');
   const slot = section.querySelector('#music-player-slot');
+  const volumeControl = section.querySelector('#music-volume-control');
+  const volumeInput = section.querySelector('#music-volume');
+  const volumeOutput = section.querySelector('#music-volume-value');
   const message = section.querySelector('#music-msg');
   const resultsHost = section.querySelector('#music-results');
   const resourceTypes = new Set(['track', 'album', 'playlist', 'artist', 'show', 'episode']);
@@ -133,6 +144,51 @@
   const youtubeIdPattern = /^[A-Za-z0-9_-]{11}$/;
   let currentResource = null;
   let searching = false;
+  let youtubePlayer = null;
+  let youtubeGeneration = 0;
+  let youtubeApiPromise = null;
+  try {
+    const savedVolume = Number(localStorage.getItem('puterchat.music.youtubeVolume'));
+    if (localStorage.getItem('puterchat.music.youtubeVolume') !== null && Number.isFinite(savedVolume) && savedVolume >= 0 && savedVolume <= 100) volumeInput.value = String(savedVolume);
+  } catch {}
+
+  function updateVolumeLabel() {
+    volumeOutput.value = `${volumeInput.value}%`;
+    volumeInput.setAttribute('aria-valuetext', `${volumeInput.value}%`);
+  }
+
+  function applyYouTubeVolume() {
+    updateVolumeLabel();
+    const volume = Number(volumeInput.value);
+    try { localStorage.setItem('puterchat.music.youtubeVolume', String(volume)); } catch {}
+    if (youtubePlayer && typeof youtubePlayer.setVolume === 'function') youtubePlayer.setVolume(volume);
+  }
+
+  function ensureYouTubeApi() {
+    if (window.YT?.Player) return Promise.resolve(window.YT);
+    if (youtubeApiPromise) return youtubeApiPromise;
+    youtubeApiPromise = new Promise((resolve, reject) => {
+      const previousReady = window.onYouTubeIframeAPIReady;
+      const onReady = () => {
+        try { if (typeof previousReady === 'function') previousReady(); } catch {}
+        resolve(window.YT);
+      };
+      window.onYouTubeIframeAPIReady = onReady;
+      const script = document.createElement('script');
+      script.src = 'https://www.youtube.com/iframe_api';
+      script.async = true;
+      script.onerror = () => {
+        if (window.onYouTubeIframeAPIReady === onReady) window.onYouTubeIframeAPIReady = previousReady;
+        youtubeApiPromise = null;
+        reject(new Error('YouTube IFrame API failed to load'));
+      };
+      document.head.append(script);
+    });
+    return youtubeApiPromise;
+  }
+
+  updateVolumeLabel();
+  volumeInput.addEventListener('input', applyYouTubeVolume);
 
   function parseSpotifyResource(value) {
     const raw = String(value || '').trim();
@@ -193,6 +249,9 @@
   }
 
   function loadSpotify(resource) {
+    youtubeGeneration++;
+    youtubePlayer = null;
+    volumeControl.hidden = true;
     const iframe = document.createElement('iframe');
     const theme = document.documentElement.dataset.theme === 'dark' ? 0 : 1;
     iframe.src = `https://open.spotify.com/embed/${resource.type}/${resource.id}?utm_source=generator&theme=${theme}`;
@@ -210,8 +269,12 @@
   }
 
   function loadYouTube(videoId) {
+    youtubeGeneration++;
+    const generation = youtubeGeneration;
+    youtubePlayer = null;
     const iframe = document.createElement('iframe');
-    iframe.src = `https://www.youtube.com/embed/${videoId}?rel=0`;
+    iframe.id = 'music-youtube-player';
+    iframe.src = `https://www.youtube.com/embed/${videoId}?rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
     iframe.title = trUI('YouTube oynatıcı');
     iframe.width = '100%';
     iframe.height = '360';
@@ -221,8 +284,26 @@
     iframe.setAttribute('loading', 'lazy');
     iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     slot.replaceChildren(iframe);
+    volumeInput.disabled = false;
+    volumeControl.hidden = false;
     currentResource = { platform: 'youtube', id: videoId };
     setMessage('YouTube oynatıcı hazır.');
+    ensureYouTubeApi().then(api => {
+      if (generation !== youtubeGeneration || !iframe.isConnected) return;
+      youtubePlayer = new api.Player(iframe, {
+        events: {
+          onReady(event) {
+            if (generation !== youtubeGeneration) return;
+            youtubePlayer = event.target;
+            applyYouTubeVolume();
+          }
+        }
+      });
+    }).catch(() => {
+      if (generation !== youtubeGeneration) return;
+      volumeInput.disabled = true;
+      setMessage('YouTube ses kontrolü yüklenemedi. Ses seviyesini oynatıcının kendi kontrollerinden ayarlayabilirsin.', true);
+    });
   }
 
   function safeHttpsUrl(value) {
@@ -388,6 +469,8 @@
   });
 
   clearButton.addEventListener('click', () => {
+    youtubeGeneration++;
+    youtubePlayer = null;
     currentResource = null;
     input.value = '';
     resultsHost.replaceChildren();
@@ -396,6 +479,8 @@
     prompt.textContent = trUI('Sonuçlar burada gösterilecek.');
     resultsHost.append(prompt);
     slot.replaceChildren(emptyPlayer());
+    volumeControl.hidden = true;
+    volumeInput.disabled = false;
     setMessage('Bir şarkı adı yazıp “Şarkıyı ara” düğmesine bas. Bir sonuç seçtiğinde oynatıcı burada açılır.');
   });
 
