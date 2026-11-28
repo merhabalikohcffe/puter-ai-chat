@@ -66,6 +66,12 @@
 - **No frameworks** — Vanilla JS with an IIFE architecture
 - **No backend** — Puter's cloud services serve as the backend
 
+## Spreadsheet editor
+
+The **Tablo** view embeds FortuneSheet. Editing and automatic saving run in the browser; workbook data stays in that browser's local storage unless the user exports it. The editor needs no Document Server, database, or spreadsheet backend. XLSX/CSV import and export are provided by FortuneExcel.
+
+The static bundle is committed under `assets/`. To regenerate it after changing the spreadsheet source, install the pinned packages with `npm ci` and run `npm run build:sheet`. The Render static site serves the generated files directly; Node.js is not required to use the live site.
+
 ## Prerequisites
 
 - A modern web browser (Chrome, Firefox, Safari, Edge)
