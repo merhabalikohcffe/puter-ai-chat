@@ -38,7 +38,7 @@
         <h1 class="hero">Şarkıyı bul, <mark>burada dinle.</mark></h1>
         <p class="lede">Şarkı adını, sanatçıyı ya da YouTube/Spotify bağlantısını yaz.</p>
       </header>
-      <form class="card" id="music-form" autocomplete="off">
+      <div class="card" id="music-form" role="search">
         <div class="field">
           <label for="music-query">Şarkı adı veya sanatçı</label>
           <div class="music-search-row">
@@ -48,11 +48,11 @@
               <option value="youtube">YouTube</option>
               <option value="spotify">Spotify</option>
             </select>
-            <button class="btn primary" id="music-search-button" type="submit">Şarkıyı ara</button>
+            <button class="btn primary" id="music-search-button" type="button">Şarkıyı ara</button>
           </div>
           <p class="hint" id="music-msg" role="status" aria-live="polite">Bir şarkı adı yazıp “Şarkıyı ara” düğmesine bas. Bir sonuç seçtiğinde oynatıcı burada açılır.</p>
         </div>
-      </form>
+      </div>
       <section class="music-results-wrap" aria-labelledby="music-results-title">
         <h2 class="sec" id="music-results-title">Sonuçlar</h2>
         <div class="music-results" id="music-results" role="list" aria-live="polite">
@@ -120,7 +120,6 @@
     drawer.insertBefore(nav, before || null);
   }
 
-  const form = section.querySelector('#music-form');
   const input = section.querySelector('#music-query');
   const sourceSelect = section.querySelector('#music-source');
   const button = section.querySelector('#music-search-button');
@@ -320,8 +319,7 @@
     return parseSearchResponse(response);
   }
 
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
+  button.addEventListener('click', async () => {
     if (searching) return;
     const query = input.value.trim();
     if (!query) {
@@ -378,6 +376,13 @@
       button.disabled = false;
       clearButton.disabled = false;
       button.textContent = oldLabel;
+    }
+  });
+
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      button.click();
     }
   });
 
