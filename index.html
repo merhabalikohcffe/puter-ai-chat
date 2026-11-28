@@ -252,19 +252,6 @@
         .shortcut-key{background:var(--glass);border:1px solid var(--glass-b);border-radius:5px;padding:2px 8px;font-size:11px;font-family:monospace;color:var(--txt2)}
         .shortcut-desc{font-size:12px;color:var(--txt2)}
 
-        /* ── Login ── */
-        .login{position:fixed;inset:0;background:#0a0a1a;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999}
-        .login.hid{display:none}
-        .login-c{background:var(--glass);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid var(--glass-b);border-radius:24px;padding:40px 32px;text-align:center;max-width:360px;width:92%;box-shadow:0 8px 40px rgba(0,0,0,.4);position:relative;z-index:10}
-        .login-logo{width:64px;height:64px;border-radius:20px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 4px 24px rgba(124,58,237,.4)}
-        .login-logo img{width:36px;height:36px}
-        .login-c h2{font-size:20px;font-weight:700;margin-bottom:6px}
-        .login-c p{font-size:12px;color:var(--txt2);margin-bottom:24px;line-height:1.5}
-        .btn-lg{width:100%;padding:12px;border-radius:var(--r);border:none;background:var(--grad);color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit;box-shadow:0 2px 12px rgba(124,58,237,.3)}
-        .btn-lg:hover{box-shadow:0 4px 18px rgba(124,58,237,.5);transform:translateY(-1px)}
-        .btn-gt{margin-top:12px;font-size:12px;color:var(--txt3);cursor:pointer;background:none;border:none;text-decoration:underline;font-family:inherit}
-        .btn-gt:hover{color:var(--txt)}
-
         /* ── Toast ── */
         .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(14px);background:rgba(20,20,40,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-b);color:var(--txt);padding:7px 16px;border-radius:var(--r);font-size:11px;box-shadow:0 4px 14px rgba(0,0,0,.4);z-index:1000;opacity:0;transition:all .3s ease;pointer-events:none;font-family:inherit}
         .toast.vis{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -290,7 +277,7 @@
 
 <div class="topbar">
     <div class="topbar-l">
-        <a class="star-link" href="https://github.com/YousofEbrahimi/puter-ai-chat" target="_blank"><svg viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.782 1.4 8.172L12 19.896l-7.334 3.269 1.4-8.172L.132 9.211l8.2-1.193z"/></svg><span>Star</span><span class="star-cnt" id="starsCnt">—</span></a>
+        <a class="star-link" href="https://github.com/merhabaikofdffffffffffffffff/puter-ai-chat" target="_blank"><svg viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.782 1.4 8.172L12 19.896l-7.334 3.269 1.4-8.172L.132 9.211l8.2-1.193z"/></svg><span>Star</span><span class="star-cnt" id="starsCnt">—</span></a>
         <span class="ver">v2.0</span>
     </div>
     <div class="topbar-r">
@@ -300,16 +287,6 @@
 
 <div class="app">
     <div class="bg"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
-
-    <div class="login" id="loginScreen">
-        <div class="login-c">
-            <div class="login-logo"><img src="assets/logo.png" alt=""></div>
-            <h2>PuterChat</h2>
-            <p>AI chat & image generation with 135+ models. No API keys needed.</p>
-            <button type="button" class="btn-lg" id="btnLogin">Sign In with Puter</button>
-            <button type="button" class="btn-gt" id="btnGuest">Continue as Guest</button>
-        </div>
-    </div>
 
     <div class="ov" id="overlay"></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -475,7 +452,7 @@ let activePersona=null,soundOn=false,volume=0.5,soundType='chime';
 let starsCount=0,currentMode='chat',imgGen=false,recording=false;
 
 const $=id=>document.getElementById(id);
-const loginScreen=$('loginScreen'),btnLogin=$('btnLogin'),btnGuest=$('btnGuest');
+
 const sidebar=$('sidebar'),overlay=$('overlay'),btnMenu=$('btnMenu');
 const btnNew=$('btnNew'),convList=$('convList'),chatTitle=$('chatTitle');
 const messagesEl=$('messages'),welcomeEl=$('welcome'),typingEl=$('typingIndicator');
@@ -498,7 +475,7 @@ const s={chime:{f:[880,1100,1320],d:[.08,.08,.15],t:'sine'},bell:{f:[1200,800],d
 const sd=s[t]||s.chime;o.type=sd.t;let now=c.currentTime;sd.f.forEach((f,i)=>{o.frequency.setValueAtTime(f,now);g.gain.setValueAtTime(sd.d[i]>.1?volume*.2:volume*.3,now);now+=sd.d[i]});o.start(c.currentTime);o.stop(now);o.onended=()=>{o.disconnect();g.disconnect()}}
 
 // ── Stars ──
-async function fetchStars(){try{const r=await fetch('https://api.github.com/repos/YousofEbrahimi/puter-ai-chat');if(r.ok){const d=await r.json();const n=d.stargazers_count||0;if(n!==starsCount){starsCount=n;starsEl.textContent=n.toLocaleString();starsEl.classList.add('pop');setTimeout(()=>starsEl.classList.remove('pop'),500)}}}catch(_){}}
+async function fetchStars(){try{const r=await fetch('https://api.github.com/repos/merhabaikofdffffffffffffffff/puter-ai-chat');if(r.ok){const d=await r.json();const n=d.stargazers_count||0;if(n!==starsCount){starsCount=n;starsEl.textContent=n.toLocaleString();starsEl.classList.add('pop');setTimeout(()=>starsEl.classList.remove('pop'),500)}}}catch(_){}}
 function startStars(){fetchStars();setInterval(fetchStars,30000)}
 
 // ── Helpers ──
@@ -506,11 +483,16 @@ function esc(s){const d=document.createElement('div');d.textContent=s;return d.i
 let tt;function toast(m){toastEl.textContent=m;toastEl.classList.add('vis');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('vis'),2500)}
 function timeStr(){return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
 
-// ── Auth ──
-async function initAuth(){try{const u=await puter.auth.getUser();if(u){onLogin(u);loginScreen.classList.add('hid');await loadConvs()}}catch(_){}}
-function onLogin(u){currentUser=u;isGuest=false;sbFooter.style.display='flex';const n=u.username||u.email||'User';uAvText.textContent=n[0].toUpperCase();uName.textContent=n;uEmail.textContent=u.email||'Puter'}
-btnLogin.addEventListener('click',async()=>{try{await puter.auth.signIn();const u=await puter.auth.getUser();onLogin(u);loginScreen.classList.add('hid');await loadConvs()}catch(e){console.error(e)}});
-btnGuest.addEventListener('click',()=>{isGuest=true;loginScreen.classList.add('hid');sbFooter.style.display='flex';uAvText.textContent='G';uName.textContent='Guest';uEmail.textContent='Sign in to save';loadConvSync();renderCL()});
+// ── Guest mode: no app-level sign-in; conversation history stays in this browser ──
+function initGuest(){
+    isGuest=true;
+    sbFooter.style.display='flex';
+    uAvText.textContent='G';
+    uName.textContent='Guest';
+    uEmail.textContent='Saved in this browser';
+    loadConvSync();
+    renderCL();
+}
 
 // ── Storage ──
 function loadConvSync(){try{const r=localStorage.getItem('pc_convs');if(r)conversations=JSON.parse(r)}catch(_){}}
@@ -564,7 +546,7 @@ function renderMD(t){
     h=h.replace(/```(\w*)\n([\s\S]*?)```/g,(_,l,c)=>{const id='c'+Math.random().toString(36).slice(2,8);const ext=(l||'txt').toLowerCase();const pv=['html','css','js','javascript'].includes(ext);
         return`<div class="cb-hd"><span>${l||'code'}</span><div class="cb-btns">${pv?`<button class="cb-btn" onclick="window._pv('${id}','${ext}')">Preview</button>`:''}<button class="cb-btn" onclick="window._ex('${id}','${ext}')">⤓</button><button class="cb-btn" onclick="window._cp('${id}',this)">Copy</button></div></div><pre><code id="${id}">${c.trim()}</code></pre><iframe class="pv-frame" id="pv_${id}" sandbox="allow-scripts"></iframe>`});
     h=h.replace(/`([^`]+)`/g,'<code>$1</code>');h=h.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');h=h.replace(/\*(.+?)\*/g,'<em>$1</em>');
-    h=h.replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+    h=h.replace(/\[([^\]]+)\]\(([^)]+)\)/g,(_,label,url)=>{const safe=/^(https?:\/\/|mailto:)/i.test(url.trim());return safe?`<a href="${url.trim()}" target="_blank" rel="noopener noreferrer">${label}</a>`:label});
     h=h.replace(/^&gt;\s?(.+)$/gm,'<blockquote>$1</blockquote>');
     h=h.replace(/^######\s?(.+)$/gm,'<h6>$1</h6>');h=h.replace(/^#####\s?(.+)$/gm,'<h5>$1</h5>');
     h=h.replace(/^####\s?(.+)$/gm,'<h4>$1</h4>');h=h.replace(/^###\s?(.+)$/gm,'<h3>$1</h3>');
@@ -706,7 +688,7 @@ document.addEventListener('keydown',e=>{
 });
 
 // ── Init ──
-initAuth();startStars();
+initGuest();startStars();
 })();
 </script>
 </body>
