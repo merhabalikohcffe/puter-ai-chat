@@ -319,8 +319,7 @@
     return parseSearchResponse(response);
   }
 
-  document.addEventListener('click', async event => {
-    if (!event.target?.closest?.('#music-search-button')) return;
+  button.onclick = async () => {
     if (searching) return;
     const query = input.value.trim();
     if (!query) {
@@ -378,7 +377,7 @@
       clearButton.disabled = false;
       button.textContent = oldLabel;
     }
-  }, true);
+  };
 
   input.addEventListener('keydown', event => {
     if (event.key === 'Enter') {
