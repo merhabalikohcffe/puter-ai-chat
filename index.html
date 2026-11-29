@@ -994,7 +994,7 @@ cbBuild();
 
 
 
-show((location.hash||'').slice(1)||'prompt');setPill();initAI();window.addEventListener('load',setPill,{once:true});
+show((location.hash||'').slice(1)||'prompt');setPill();initAI();if(document.readyState==='complete')setTimeout(setPill,0);else window.addEventListener('load',()=>setTimeout(setPill,0),{once:true});
 </script>
 
 </body></html>
