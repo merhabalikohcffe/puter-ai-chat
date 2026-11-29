@@ -1,4 +1,4 @@
-/* Official-platform song search links; playback stays in official embeds. */
+/* Search DuckDuckGo through Jina Reader; local WebLLM handles answers, playback stays in official embeds. */
 (() => {
   'use strict';
 
@@ -12,10 +12,10 @@
     'Sonuçlar', 'Oynatıcı', 'Temizle', 'Burada oynat', 'Kaynağı aç',
     'Sonuç bulunamadı. Başka bir şarkı adıyla dene.',
     'Sonuçlar burada gösterilecek.', 'Şarkı adı yazıp ara veya bir YouTube/Spotify bağlantısı yapıştır.',
-    'Şarkı adını yazıp ara; YouTube ve Spotify arama sayfaları açılır.',
-    'Doğrudan video/şarkı bağlantısını buraya yapıştır; desteklenen içerik bu sayfadaki oynatıcıda açılır.',
-    'Arama YouTube ve Spotify’ın resmî arama sayfalarını açar; oynatmak için sonuç bağlantısını buraya yapıştırabilirsin.',
-    'Sonuçları ilgili platformda ara; oynatmak için video/şarkı bağlantısını buraya yapıştır.',
+    'Bir şarkı adı yazıp ara; gerçek sonuçlar listede görünür.',
+    'Bir sonucu seç; desteklenen YouTube veya Spotify içeriği bu sayfadaki oynatıcıda açılır.',
+    'Arama, Jina Reader üzerinden DuckDuckGo’dan sonuç alır; hesap veya API anahtarı gerekmez, ücretsiz hizmetin istek sınırı vardır.',
+    'Arama sorguları Jina Reader ve DuckDuckGo’ya gönderilir; sonuç özeti bu cihazda hazırlanır. Ücretsiz hizmetin istek sınırı vardır.',
     'YouTube veya Spotify oynatma, kaynağın gömme, hesap ve bölge koşullarına bağlıdır. Bazı içerikler gömülü oynatılamayabilir.',
     'Buraya bir Spotify veya YouTube bağlantısı yapıştırarak da doğrudan açabilirsin.',
     'Şarkı bağlantısı veya arama sonucu seç.',
@@ -24,8 +24,8 @@
     'YouTube oynatıcısı', 'Spotify oynatıcı', 'YouTube oynatıcı hazır.', 'Spotify oynatıcı hazır.',
     'Ses seviyesi', 'Ses seviyesi yalnızca YouTube oynatıcısında bu sayfadan ayarlanabilir. Spotify sesini Spotify oynatıcısının kendi kontrollerinden değiştir.',
     'YouTube ses kontrolü yüklenemedi. Ses seviyesini oynatıcının kendi kontrollerinden ayarlayabilirsin.',
-    'Arama sayfası açılamadı. Bağlantıyı yeniden dene.',
-    'Arama sayfasını aç; oynatmak için doğrudan video/şarkı bağlantısını buraya yapıştır.',
+    'Web araması yapılamadı. Biraz sonra yeniden dene.',
+    'Bu sonuç doğrudan oynatılamıyor; kaynağı yeni sekmede açabilirsin.',
     'En fazla beş sonuç gösteriliyor.', 'Arama tamamlandı.'
   ];
   if (Array.isArray(DYN)) DYN.push(...strings);
@@ -81,10 +81,11 @@
         <aside class="card">
           <h2 class="sec">Nasıl kullanılır</h2>
           <ol class="music-steps">
-            <li>Şarkı adını yazıp ara; YouTube ve Spotify arama sayfaları açılır.</li>
-            <li>Doğrudan video/şarkı bağlantısını buraya yapıştır; desteklenen içerik bu sayfadaki oynatıcıda açılır.</li>
+            <li>Şarkı adını yazıp ara; gerçek YouTube/Spotify sonuçları listelensin.</li>
+            <li>Bir sonuç seç; desteklenen parça bu sayfadaki oynatıcıda açılır.</li>
           </ol>
-          <p class="hint">Arama anahtar gerektirmez; resmî YouTube ve Spotify arama sayfalarında yapılır. Oynatma burada kalır, kaynağın gömme ve hesap koşullarına bağlıdır.</p>
+          <p class="hint">Arama, Jina Reader üzerinden DuckDuckGo’dan sonuç alır; hesap veya API anahtarı gerekmez, ücretsiz hizmetin istek sınırı vardır.</p>
+          <p class="hint">Arama terimi bu dış arama hizmetlerine iletilir; sonuçları cihazındaki WebLLM düzenler. YouTube/Spotify gömme ve hesap koşulları geçerlidir.</p>
           <p class="hint">Buraya bir Spotify veya YouTube bağlantısı yapıştırarak da doğrudan açabilirsin.</p>
         </aside>
       </div>
@@ -204,6 +205,7 @@
 
     const parts = url.pathname.split('/').filter(Boolean);
     if (parts[0] === 'embed') parts.shift();
+    if (/^intl-[a-z]{2}(?:-[a-z]{2})?$/i.test(parts[0] || '')) parts.shift();
     const type = String(parts[0] || '').toLowerCase();
     const id = parts[1] || '';
     if (!resourceTypes.has(type) || !spotifyIdPattern.test(id)) return null;
@@ -368,21 +370,25 @@
   }
 
   async function searchSongs(query) {
+    if (typeof window.localWebSearch !== 'function') throw new Error('Web arama motoru yüklenemedi. Sayfayı yenile.');
     const source = sourceSelect.value;
-    const platforms = source === 'all' ? ['youtube', 'spotify'] : [source];
-    const note = trUI('Arama YouTube ve Spotify’ın resmî arama sayfalarını açar; oynatmak için sonuç bağlantısını buraya yapıştırabilirsin.');
-    return platforms.map(platform => {
-      const url = platform === 'youtube'
-        ? `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`
-        : `https://open.spotify.com/search/${encodeURIComponent(query)}`;
-      return {
-        title: query,
-        artist: note,
-        platform: platform === 'youtube' ? 'YouTube araması' : 'Spotify araması',
-        url,
-        description: note
-      };
-    });
+    const q = source === 'youtube' ? `${query} official music video YouTube` : source === 'spotify' ? `${query} Spotify track` : `${query} song YouTube Spotify`;
+    const hits = await window.localWebSearch(q, { maxResults: 12 });
+    const seen = new Set();
+    return hits.filter(hit => {
+      const youtube = Boolean(parseYouTubeVideo(hit.url));
+      const spotify = Boolean(parseSpotifyResource(hit.url));
+      const platformOK = source === 'youtube' ? youtube : source === 'spotify' ? spotify : youtube || spotify;
+      const key = youtube ? `youtube:${parseYouTubeVideo(hit.url)}` : spotify ? `spotify:${parseSpotifyResource(hit.url).type}:${parseSpotifyResource(hit.url).id}` : hit.url;
+      if (!platformOK || seen.has(key)) return false;
+      seen.add(key); return true;
+    }).slice(0, 5).map(hit => ({
+      title: hit.title,
+      artist: hit.snippet,
+      platform: parseYouTubeVideo(hit.url) ? 'YouTube' : 'Spotify',
+      url: hit.url,
+      description: hit.snippet
+    }));
   }
   button.onclick = async () => {
     if (searching) return;
@@ -432,10 +438,10 @@
       resultsHost.replaceChildren();
       const failed = document.createElement('p');
       failed.className = 'hint err';
-      failed.textContent = trUI('Arama sayfası açılamadı. Bağlantıyı yeniden dene.');
+      failed.textContent = trUI('Web araması yapılamadı. Biraz sonra yeniden dene.');
       resultsHost.append(failed);
       const reason = String(error?.message || '');
-      setMessage(reason || trUI('Arama sayfası açılamadı. Bağlantıyı yeniden dene.'), true);
+      setMessage(reason || trUI('Web araması yapılamadı. Biraz sonra yeniden dene.'), true);
     } finally {
       searching = false;
       button.disabled = false;
