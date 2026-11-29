@@ -230,7 +230,7 @@ function awaitLocalAIEngine(promise,signal){
  });
 }
 function askChatAI(input,o={}){return $('#chat-ai-provider')?.value==='local'?askLocalAI(input,o):ask(input,o)}
-function setCStatus(text,error=false){const element=$('#cstatus');if(!element)return;element.textContent=text?(typeof trUI==='function'?trUI(text):text):'';element.classList.toggle('err',Boolean(error))}
+function setCStatus(text,error=false){const element=$('#cstatus');if(!element)return;let displayText=text||'';if(text){try{if(typeof trUI==='function')displayText=trUI(text)}catch(_){}}element.textContent=displayText;element.classList.toggle('err',Boolean(error))}
 
 $('#fortune-ai-table')?.addEventListener('click',async()=>{
  const button=$('#fortune-ai-table');const description=window.prompt(trUI('Tablonun konusunu ve görmek istediğin sütunları yaz:'),'');if(!description?.trim())return;
