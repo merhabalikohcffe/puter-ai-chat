@@ -81,7 +81,7 @@ table.sheet td.fe{color:var(--danger);font-weight:700}
 <link rel="stylesheet" href="assets/fortune-sheet-app.css">
 <link rel="stylesheet" href="assets/fortune-sheet-host.css">
 <link rel="stylesheet" href="assets/music-listen.css?v=music-search-8">
-<script src="assets/music-listen.js?v=music-search-9" defer></script>
+<script src="assets/music-listen.js?v=gemini-rank-1" defer></script>
 <link rel="icon" type="image/svg+xml" href="/assets/site-mark.svg"><link rel="manifest" href="/manifest.webmanifest"><style>.topbar-brand{display:none;width:28px;height:28px;flex:0 0 auto;color:var(--accent)}@media(max-width:860px){.topbar-brand{display:block}}</style></head>
 <body>
 <div class="app" id="app">
@@ -168,6 +168,7 @@ function withSystem(input,sys){if(!sys)return input;const pre='[Talimat]\n'+sys+
 function messagesAsText(messages){return messages.map(m=>`${m.role}: ${typeof m.content==='string'?m.content:JSON.stringify(m.content)}`).join('\n\n')}
 function parseAIJson(text){const s=String(text).trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');try{return JSON.parse(s)}catch{}const starts=[s.indexOf('{'),s.indexOf('[')].filter(i=>i>=0);if(!starts.length)throw new Error('AI geçerli JSON döndürmedi.');const start=Math.min(...starts),end=Math.max(s.lastIndexOf('}'),s.lastIndexOf(']'));if(end<start)throw new Error('AI geçerli JSON döndürmedi.');return JSON.parse(s.slice(start,end+1))}
 async function ask(input,o={}){return askLocalAI(input,o)}
+window.askGemini=(input,o={})=>askLocalAI(input,o);
 window.localWebSearch=async function localWebSearch(query,options={}){
  const q=String(query||'').trim();if(!q)return[];
  const limit=Math.max(1,Math.min(12,Number(options.maxResults)||8));
@@ -238,7 +239,7 @@ async function askLocalAI(input,o={}){
   if(message.role==='user'&&o.images?.length){for(const file of Array.from(o.images).slice(0,4)){const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error('Görsel okunamadı.'));reader.readAsDataURL(file)});const comma=dataUrl.indexOf(',');parts.push({inline_data:{mime_type:file.type||'image/jpeg',data:dataUrl.slice(comma+1)}})}}
   if(parts.length)contents.push({role,parts});
  }
- const body={contents,generationConfig:{maxOutputTokens:8192}};
+ const body={contents,generationConfig:{maxOutputTokens:Math.min(8192,Math.max(1,Number(o.maxOutputTokens)||8192))}};
  if(o.json)body.generationConfig.responseMimeType='application/json';
  const response=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:o.signal});
  const data=await response.json().catch(()=>({}));
