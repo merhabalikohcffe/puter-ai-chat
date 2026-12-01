@@ -3,6 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
+    "start": "node server.js",
     "build:sheet": "esbuild assets/fortune-sheet-app.jsx --bundle --minify --format=iife --target=es2020 --outfile=assets/fortune-sheet-app.js"
   },
   "dependencies": {
