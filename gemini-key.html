@@ -12,7 +12,7 @@
 <body>
 <main class="card">
 <h1>Gemini API anahtarı</h1>
-<p class="hint">Bu ayrı sayfada anahtarını ekleyebilir veya silebilirsin. Anahtar GitHub’a gönderilmez; yalnızca bu tarayıcıda yerel depolamada tutulur; GitHub’a gönderilmez. Paylaşılan cihazlarda kullanma. Gemini API isteği tarayıcından Google’a doğrudan gider; anahtarını yalnızca güvendiğin cihazda kullan.</p>
+<p class="hint">Bu ayrı sayfada anahtarını ekleyebilir veya silebilirsin. Kutucuğa yapıştırdığında otomatik kaydedilir. Anahtar GitHub’a gönderilmez; bu tarayıcının yerel depolamasında kalır. Paylaşılan cihazlarda kullanma. Gemini API isteği tarayıcından Google’a doğrudan gider; anahtarını yalnızca güvendiğin cihazda kullan.</p>
 <label for="key">API anahtarı</label>
 <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Gemini API anahtarını yapıştır">
 <div class="actions"><button id="save" type="button">Anahtarı ekle</button><button class="danger" id="remove" type="button">Anahtarı sil</button><a href="index.html">Stüdyoya dön</a></div>
@@ -20,9 +20,10 @@
 </main>
 <script>
 const input=document.querySelector('#key'),status=document.querySelector('#status');
-try{if(localStorage.getItem('gemini-api-key'))status.textContent='Bu tarayıcıda bir API anahtarı kayıtlı.';else status.textContent='Bu tarayıcıda kayıtlı API anahtarı yok.'}catch(_){status.textContent='Tarayıcı oturum depolamasına erişilemedi.';status.className='warn'}
+try{let saved=localStorage.getItem('gemini-api-key')||'';if(!saved){saved=sessionStorage.getItem('gemini-api-key')||'';if(saved){localStorage.setItem('gemini-api-key',saved);sessionStorage.removeItem('gemini-api-key')}}if(saved)status.textContent='Bu tarayıcıda bir API anahtarı kayıtlı.';else status.textContent='Bu tarayıcıda kayıtlı API anahtarı yok.'}catch(_){status.textContent='Tarayıcı depolamasına erişilemedi.';status.className='warn'}
+input.addEventListener('input',()=>{const value=input.value.trim();if(!value)return;try{localStorage.setItem('gemini-api-key',value);status.textContent='Anahtar yazıldıkça otomatik kaydediliyor.';status.className=''}catch(_){status.textContent='Tarayıcı anahtarı kaydedemedi.';status.className='warn'}});
 document.querySelector('#save').addEventListener('click',()=>{const value=input.value.trim();if(!value){status.textContent='Önce API anahtarını yapıştır.';status.className='warn';return}try{localStorage.setItem('gemini-api-key',value);input.value='';status.textContent='Anahtar bu tarayıcıya kaydedildi. Sonraki ziyaretlerde tekrar girmen gerekmez; stüdyoya dönüp kullanabilirsin.';status.className=''}catch(_){status.textContent='Tarayıcı anahtarı geçici olarak saklayamadı.';status.className='warn'}});
-document.querySelector('#remove').addEventListener('click',()=>{try{localStorage.removeItem('gemini-api-key');input.value='';status.textContent='Anahtar bu tarayıcıdan silindi.';status.className=''}catch(_){status.textContent='Anahtar silinemedi.';status.className='warn'}});
+document.querySelector('#remove').addEventListener('click',()=>{try{localStorage.removeItem('gemini-api-key');sessionStorage.removeItem('gemini-api-key');input.value='';status.textContent='Anahtar bu tarayıcıdan silindi.';status.className=''}catch(_){status.textContent='Anahtar silinemedi.';status.className='warn'}});
 </script>
 </body>
 </html>
