@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Gemini API Anahtarı · AI Stüdyo</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f3f5f9}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px}.card{width:min(100%,560px);padding:26px;background:#fff;border:1px solid #dce2ec;border-radius:18px;box-shadow:0 12px 40px #15213b12}h1{font-size:1.45rem;margin:0 0 12px}.hint{color:#526078;line-height:1.55}input{width:100%;padding:13px 14px;margin:8px 0 12px;border:1px solid #bcc6d6;border-radius:10px;font:inherit}button,a{display:inline-block;padding:10px 14px;border:0;border-radius:9px;font:inherit;text-decoration:none;cursor:pointer}button{background:#315ee8;color:white}button.danger{background:#a52a37}a{color:#315ee8;padding-left:0}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}#status{min-height:1.5em;color:#256b43;margin:12px 0 2px}.warn{color:#8a4d00}
+</style>
+</head>
+<body>
+<main class="card">
+<h1>Gemini API anahtarı</h1>
+<p class="hint">Bu ayrı sayfada anahtarını ekleyebilir veya silebilirsin. Anahtar GitHub’a gönderilmez; yalnızca aynı sekmenin geçici oturum depolamasında tutulur. Sekmeyi kapatınca tarayıcı bu veriyi temizler. Gemini API isteği tarayıcından Google’a doğrudan gider; anahtarını yalnızca güvendiğin cihazda kullan.</p>
+<label for="key">API anahtarı</label>
+<input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Gemini API anahtarını yapıştır">
+<div class="actions"><button id="save" type="button">Anahtarı ekle</button><button class="danger" id="remove" type="button">Anahtarı sil</button><a href="index.html">Stüdyoya dön</a></div>
+<p id="status" role="status" aria-live="polite"></p>
+</main>
+<script>
+const input=document.querySelector('#key'),status=document.querySelector('#status');
+try{if(sessionStorage.getItem('gemini-api-key'))status.textContent='Bu sekmede bir API anahtarı kayıtlı.';else status.textContent='Bu sekmede kayıtlı API anahtarı yok.'}catch(_){status.textContent='Tarayıcı oturum depolamasına erişilemedi.';status.className='warn'}
+document.querySelector('#save').addEventListener('click',()=>{const value=input.value.trim();if(!value){status.textContent='Önce API anahtarını yapıştır.';status.className='warn';return}try{sessionStorage.setItem('gemini-api-key',value);input.value='';status.textContent='Anahtar bu sekmenin geçici oturumuna kaydedildi. Stüdyoya dönüp kullanabilirsin.';status.className=''}catch(_){status.textContent='Tarayıcı anahtarı geçici olarak saklayamadı.';status.className='warn'}});
+document.querySelector('#remove').addEventListener('click',()=>{try{sessionStorage.removeItem('gemini-api-key');input.value='';status.textContent='Anahtar bu sekmeden silindi.';status.className=''}catch(_){status.textContent='Anahtar silinemedi.';status.className='warn'}});
+</script>
+</body>
+</html>
